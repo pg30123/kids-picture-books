@@ -289,6 +289,8 @@
             <div class="flex flex-wrap items-center gap-2 text-xs mb-2">
               <span id="modal-category" class="px-2.5 py-0.5 rounded-full bg-[var(--secondary)] text-[var(--foreground)] font-semibold border border-[var(--border)]"></span>
               <span id="modal-language" class="px-2.5 py-0.5 rounded-full bg-[var(--card)] text-[var(--muted-foreground)] border border-[var(--border)]"></span>
+              <span id="modal-series" class="hidden px-2.5 py-0.5 rounded-full bg-[var(--card)] text-[var(--muted-foreground)] border border-[var(--border)]"></span>
+              <span id="modal-callno" class="hidden px-2.5 py-0.5 rounded-full bg-[var(--card)] text-[var(--muted-foreground)] font-mono border border-[var(--border)]"></span>
             </div>
             <h2 id="modal-title" class="text-xl font-bold text-[var(--foreground)] leading-snug"></h2>
             <p id="modal-meta" class="mt-1 text-xs sm:text-sm text-[var(--muted-foreground)]"></p>
@@ -340,10 +342,16 @@
               <button id="modal-prev-book" type="button" class="px-3 py-2 rounded-lg text-xs font-medium bg-[var(--secondary)] text-[var(--foreground)] hover:opacity-80 cursor-pointer">← 上一本</button>
               <button id="modal-next-book" type="button" class="px-3 py-2 rounded-lg text-xs font-medium bg-[var(--secondary)] text-[var(--foreground)] hover:opacity-80 cursor-pointer">下一本 →</button>
             </div>
-            <button id="modal-wishlist-btn" type="button"
-              class="px-4 py-2 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 transition-opacity cursor-pointer">
-              + 加入借書清單
-            </button>
+            <div class="flex flex-wrap items-center gap-2">
+              <a id="modal-tpml-link" href="#" target="_blank" rel="noopener noreferrer"
+                class="px-3 py-2 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--card)] text-[var(--link)] hover:bg-[var(--secondary)] transition-colors">
+                北市圖館藏 ↗
+              </a>
+              <button id="modal-wishlist-btn" type="button"
+                class="px-4 py-2 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 transition-opacity cursor-pointer">
+                + 加入借書清單
+              </button>
+            </div>
           </div>
         </div>
       </div>
@@ -490,6 +498,10 @@
             清空
           </button>
         </div>
+        <button id="open-prompt-from-wishlist-btn" type="button"
+          class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold border border-[var(--primary)] bg-[var(--card)] text-[var(--foreground)] hover:bg-[var(--secondary)] transition-colors cursor-pointer">
+          <span>產生 Gemini Task 自動預約 Prompt（自動分散系列）</span>
+        </button>
       </div>
     </div>
   </div>
@@ -549,6 +561,101 @@
             清空回饋
           </button>
         </div>
+        <button id="open-prompt-from-feedback-btn" type="button"
+          class="w-full px-3 py-2 rounded-xl text-xs font-semibold border border-[var(--primary)] bg-[var(--card)] text-[var(--foreground)] hover:bg-[var(--secondary)] transition-colors cursor-pointer">
+          產生 Gemini Task 自動預約 Prompt（自動分散系列）
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Gemini Task Auto-Reserve Prompt Modal -->
+  <div id="prompt-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6 bg-black/55 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="prompt-modal-title">
+    <div class="relative w-full max-w-2xl max-h-[92vh] overflow-y-auto rounded-2xl bg-[var(--card)] border border-[var(--card-border)] shadow-2xl p-5 sm:p-6 space-y-4">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <h2 id="prompt-modal-title" class="text-lg font-bold text-[var(--foreground)]">產生 Gemini Task 自動預約 Prompt</h2>
+          <p class="text-xs text-[var(--muted-foreground)] mt-1 leading-relaxed">
+            會自動將同系列書籍分散到不同批次（本輪每系列最多 1 本），可直接複製貼進 Gemini Task 前往臺北市立圖書館自動預約。
+          </p>
+        </div>
+        <button id="close-prompt-btn" type="button" aria-label="關閉預約 Prompt 視窗"
+          class="w-8 h-8 shrink-0 inline-flex items-center justify-center rounded-full border border-[var(--border)] text-[var(--foreground)] hover:bg-[var(--secondary)] cursor-pointer">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div>
+          <label for="prompt-source-select" class="block text-xs font-semibold text-[var(--foreground)] mb-1">書單來源</label>
+          <select id="prompt-source-select"
+            class="w-full px-3 py-2 text-xs rounded-lg bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]">
+            <option value="wishlist">借書清單</option>
+            <option value="liked_unborrowed">未借過・喜歡</option>
+            <option value="merged">借書清單＋未借過喜歡</option>
+          </select>
+        </div>
+        <div>
+          <label for="prompt-limit-input" class="block text-xs font-semibold text-[var(--foreground)] mb-1">本輪預約上限（個人證預設 5 冊）</label>
+          <input id="prompt-limit-input" type="number" min="1" max="20" value="5"
+            class="w-full px-3 py-2 text-xs rounded-lg bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]" />
+        </div>
+        <div>
+          <label for="prompt-branch-input" class="block text-xs font-semibold text-[var(--foreground)] mb-1">取書館別（選填，會自動記住）</label>
+          <input id="prompt-branch-input" type="text" placeholder="例：大安分館、總館（留空則沿用帳號預設）"
+            class="w-full px-3 py-2 text-xs rounded-lg bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] placeholder:text-[var(--muted-foreground)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]" />
+        </div>
+        <div>
+          <label for="prompt-max-queue-input" class="block text-xs font-semibold text-[var(--foreground)] mb-1">排隊超過幾人先跳過（0 為不限）</label>
+          <input id="prompt-max-queue-input" type="number" min="0" max="99" value="10"
+            class="w-full px-3 py-2 text-xs rounded-lg bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]" />
+        </div>
+      </div>
+
+      <div class="space-y-2 rounded-xl bg-[var(--secondary)] border border-[var(--border)] p-3">
+        <label class="flex items-start gap-2 text-xs text-[var(--foreground)] cursor-pointer">
+          <input id="prompt-spread-series" type="checkbox" checked class="mt-0.5 accent-[var(--primary)] rounded" />
+          <span>自動分散不同系列（同一系列本輪最多選 1 本，其餘自動排入備選清單）</span>
+        </label>
+        <label class="flex items-start gap-2 text-xs text-[var(--foreground)] cursor-pointer">
+          <input id="prompt-exclude-borrowed" type="checkbox" checked class="mt-0.5 accent-[var(--primary)] rounded" />
+          <span>自動排除已標記「已借過」的書</span>
+        </label>
+        <div class="pt-1">
+          <label for="prompt-extra-input" class="block text-xs font-semibold text-[var(--foreground)] mb-1">額外指示（選填）</label>
+          <input id="prompt-extra-input" type="text" placeholder="例：有中英文版時優先借中文版、優先選書在館數量多的"
+            class="w-full px-3 py-1.5 text-xs rounded-lg bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] placeholder:text-[var(--muted-foreground)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]" />
+        </div>
+      </div>
+
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 rounded-xl bg-[var(--secondary)] border border-[var(--border)] px-3.5 py-2.5 text-xs">
+        <div id="prompt-batch-preview" class="min-w-0 flex-1 text-[var(--foreground)]"></div>
+        <button id="rotate-prompt-btn" type="button"
+          class="shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] hover:opacity-85 disabled:opacity-40 cursor-pointer">
+          換一組排列
+        </button>
+      </div>
+
+      <div>
+        <label for="prompt-output" class="block text-xs font-semibold text-[var(--foreground)] mb-1">產生的 Prompt（可直接編輯微調）</label>
+        <textarea id="prompt-output" rows="10"
+          class="w-full px-3 py-2.5 text-xs font-mono rounded-xl bg-[var(--secondary)] border border-[var(--border)] text-[var(--foreground)] leading-relaxed focus:outline-none focus:ring-2 focus:ring-[var(--primary)] resize-y"></textarea>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <button id="copy-prompt-btn" type="button"
+          class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 disabled:opacity-40 cursor-pointer">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+          </svg>
+          <span>一鍵複製 Prompt（貼到 Gemini Task 即可執行）</span>
+        </button>
+        <button id="reset-prompt-btn" type="button"
+          class="px-3.5 py-2.5 rounded-xl text-xs font-semibold border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] hover:bg-[var(--secondary)] cursor-pointer">
+          依設定重新產生
+        </button>
       </div>
     </div>
   </div>
@@ -561,6 +668,7 @@
     const FEEDBACK_KEY = "kids_books_feedback_v1";
     const OVERALL_NOTE_KEY = "kids_books_overall_note_v1";
     const SYNC_CONFIG_KEY = "kids_books_sync_config_v1";
+    const PROMPT_PREFS_KEY = "kids_books_prompt_prefs_v1";
     const THEME_KEY = "kids_books_theme_v1";
 
     let BOOKS = [];
@@ -586,6 +694,16 @@
       syncLogs: [],
       syncLogExpanded: false,
       syncLogUserToggled: false,
+      promptPrefs: {
+        source: "wishlist",
+        limit: 5,
+        pickupBranch: "",
+        maxQueue: 10,
+        spreadSeries: true,
+        excludeBorrowed: true,
+        extraNote: "",
+      },
+      promptRotationOffset: 0,
       activeBookId: null,
       activeImgIdx: 0,
       zoomed: false,
@@ -775,6 +893,21 @@
       }
     } catch (_) {}
 
+    try {
+      const savedPrefs = JSON.parse(localStorage.getItem(PROMPT_PREFS_KEY) || "{}");
+      if (savedPrefs && typeof savedPrefs === "object" && !Array.isArray(savedPrefs)) {
+        state.promptPrefs = {
+          source: ["wishlist", "liked_unborrowed", "merged"].includes(savedPrefs.source) ? savedPrefs.source : "wishlist",
+          limit: Number.isFinite(Number(savedPrefs.limit)) ? Math.max(1, Math.min(20, Number(savedPrefs.limit))) : 5,
+          pickupBranch: typeof savedPrefs.pickupBranch === "string" ? savedPrefs.pickupBranch : "",
+          maxQueue: Number.isFinite(Number(savedPrefs.maxQueue)) ? Math.max(0, Math.min(99, Number(savedPrefs.maxQueue))) : 10,
+          spreadSeries: savedPrefs.spreadSeries !== false,
+          excludeBorrowed: savedPrefs.excludeBorrowed !== false,
+          extraNote: typeof savedPrefs.extraNote === "string" ? savedPrefs.extraNote : "",
+        };
+      }
+    } catch (_) {}
+
     // Magic-link auto-setup from URL hash (#api=...&key=...)
     let autoConfiguredFromHash = false;
     try {
@@ -816,6 +949,12 @@
     function saveSyncConfig() {
       try {
         localStorage.setItem(SYNC_CONFIG_KEY, JSON.stringify(state.syncConfig));
+      } catch (_) {}
+    }
+
+    function savePromptPrefs() {
+      try {
+        localStorage.setItem(PROMPT_PREFS_KEY, JSON.stringify(state.promptPrefs));
       } catch (_) {}
     }
 
@@ -891,6 +1030,8 @@
       modalThumbs: document.getElementById("modal-thumbs"),
       modalCategory: document.getElementById("modal-category"),
       modalLanguage: document.getElementById("modal-language"),
+      modalSeries: document.getElementById("modal-series"),
+      modalCallno: document.getElementById("modal-callno"),
       modalTitle: document.getElementById("modal-title"),
       modalMeta: document.getElementById("modal-meta"),
       modalWhy: document.getElementById("modal-why"),
@@ -902,6 +1043,7 @@
       modalNoteInput: document.getElementById("modal-note-input"),
       modalPrevBook: document.getElementById("modal-prev-book"),
       modalNextBook: document.getElementById("modal-next-book"),
+      modalTpmlLink: document.getElementById("modal-tpml-link"),
       modalWishlistBtn: document.getElementById("modal-wishlist-btn"),
       drawer: document.getElementById("wishlist-drawer"),
       openWishlistBtn: document.getElementById("open-wishlist-btn"),
@@ -909,6 +1051,7 @@
       wishlistItems: document.getElementById("wishlist-items"),
       copyWishlistBtn: document.getElementById("copy-wishlist-btn"),
       clearWishlistBtn: document.getElementById("clear-wishlist-btn"),
+      openPromptFromWishlistBtn: document.getElementById("open-prompt-from-wishlist-btn"),
       feedbackDrawer: document.getElementById("feedback-drawer"),
       openFeedbackBtn: document.getElementById("open-feedback-btn"),
       closeFeedbackBtn: document.getElementById("close-feedback-btn"),
@@ -921,6 +1064,21 @@
       feedbackPreviewText: document.getElementById("feedback-preview-text"),
       syncLikedWishlistBtn: document.getElementById("sync-liked-wishlist-btn"),
       clearFeedbackBtn: document.getElementById("clear-feedback-btn"),
+      openPromptFromFeedbackBtn: document.getElementById("open-prompt-from-feedback-btn"),
+      promptModal: document.getElementById("prompt-modal"),
+      closePromptBtn: document.getElementById("close-prompt-btn"),
+      promptSourceSelect: document.getElementById("prompt-source-select"),
+      promptLimitInput: document.getElementById("prompt-limit-input"),
+      promptBranchInput: document.getElementById("prompt-branch-input"),
+      promptMaxQueueInput: document.getElementById("prompt-max-queue-input"),
+      promptSpreadSeries: document.getElementById("prompt-spread-series"),
+      promptExcludeBorrowed: document.getElementById("prompt-exclude-borrowed"),
+      promptExtraInput: document.getElementById("prompt-extra-input"),
+      promptBatchPreview: document.getElementById("prompt-batch-preview"),
+      rotatePromptBtn: document.getElementById("rotate-prompt-btn"),
+      promptOutput: document.getElementById("prompt-output"),
+      copyPromptBtn: document.getElementById("copy-prompt-btn"),
+      resetPromptBtn: document.getElementById("reset-prompt-btn"),
       toast: document.getElementById("toast-msg"),
     };
     domReady = true;
@@ -939,6 +1097,246 @@
         .replace(/</g, "&lt;")
         .replace(/>/g, "&gt;")
         .replace(/"/g, "&quot;");
+    }
+
+    function getTpmlUrl(book) {
+      if (book && book.tpmlUrl) return book.tpmlUrl;
+      const q = ((book && (book.tpmlQuery || book.title)) || "").trim();
+      return `https://book.tpml.edu.tw/search?searchField=FullText&searchInput=${encodeURIComponent(q)}`;
+    }
+
+    function getPromptCandidates(source, excludeBorrowed) {
+      let list = [];
+      if (source === "liked_unborrowed") {
+        list = BOOKS.filter(b => {
+          const fb = getBookFb(b.id);
+          return fb.sentiment === "like" && !fb.borrowed;
+        });
+      } else if (source === "merged") {
+        list = BOOKS.filter(b => {
+          const fb = getBookFb(b.id);
+          return state.wishlist.has(b.id) || (fb.sentiment === "like" && !fb.borrowed);
+        });
+      } else {
+        list = BOOKS.filter(b => state.wishlist.has(b.id));
+      }
+
+      if (excludeBorrowed) {
+        list = list.filter(b => !getBookFb(b.id).borrowed);
+      }
+      return list;
+    }
+
+    function planReservationBatch(opts = {}) {
+      const prefs = { ...state.promptPrefs, ...opts };
+      const limit = Math.max(1, Math.min(20, Number(prefs.limit) || 5));
+      const spreadSeries = prefs.spreadSeries !== false;
+      const excludeBorrowed = prefs.excludeBorrowed !== false;
+      const rotation = Math.max(0, Number(opts.rotation != null ? opts.rotation : state.promptRotationOffset) || 0);
+      const candidates = getPromptCandidates(prefs.source || "wishlist", excludeBorrowed);
+
+      if (!candidates.length) {
+        return { candidates: [], primary: [], backups: [], distinctPrimarySeries: 0, totalDistinctSeries: 0 };
+      }
+
+      if (!spreadSeries) {
+        const primary = candidates.slice(0, limit);
+        const primarySeries = new Set(primary.map(b => b.seriesName || b.id));
+        const backups = candidates.slice(limit).map(book => ({
+          book,
+          sameSeriesInPrimary: primarySeries.has(book.seriesName || book.id),
+        }));
+        const totalDistinctSeries = new Set(candidates.map(b => b.seriesName || b.id)).size;
+        return {
+          candidates,
+          primary,
+          backups,
+          distinctPrimarySeries: primarySeries.size,
+          totalDistinctSeries,
+        };
+      }
+
+      const bucketsMap = new Map();
+      candidates.forEach(b => {
+        const key = b.seriesName || b.id;
+        if (!bucketsMap.has(key)) bucketsMap.set(key, []);
+        bucketsMap.get(key).push(b);
+      });
+
+      const buckets = Array.from(bucketsMap.values());
+      const bucketCount = buckets.length;
+      const startBucket = rotation % bucketCount;
+      const innerShiftBase = Math.floor(rotation / bucketCount);
+
+      const rotatedBuckets = [];
+      for (let i = 0; i < bucketCount; i++) {
+        const items = buckets[(startBucket + i) % bucketCount];
+        const shift = innerShiftBase % items.length;
+        const rotatedItems = items.slice(shift).concat(items.slice(0, shift));
+        rotatedBuckets.push(rotatedItems);
+      }
+
+      const round0 = rotatedBuckets.map(items => items[0]);
+      const primary = round0.slice(0, limit);
+      const primarySeriesSet = new Set(primary.map(b => b.seriesName || b.id));
+
+      const backups = [];
+      round0.slice(limit).forEach(book => {
+        backups.push({ book, sameSeriesInPrimary: false });
+      });
+
+      let maxDepth = 0;
+      rotatedBuckets.forEach(items => {
+        if (items.length > maxDepth) maxDepth = items.length;
+      });
+      for (let depth = 1; depth < maxDepth; depth++) {
+        for (let i = 0; i < rotatedBuckets.length; i++) {
+          if (depth < rotatedBuckets[i].length) {
+            const book = rotatedBuckets[i][depth];
+            backups.push({
+              book,
+              sameSeriesInPrimary: primarySeriesSet.has(book.seriesName || book.id),
+            });
+          }
+        }
+      }
+
+      return {
+        candidates,
+        primary,
+        backups,
+        distinctPrimarySeries: primarySeriesSet.size,
+        totalDistinctSeries: bucketCount,
+      };
+    }
+
+    function formatPromptBookLine(idx, book, extraTag = "") {
+      const fb = getBookFb(book.id);
+      const url = getTpmlUrl(book);
+      const urlLabel = book.tpmlUrl ? "北市圖直達頁" : "北市圖搜尋頁";
+      const parts = [
+        `${idx}. 《${book.title}》`,
+        `   - 系列：${book.seriesName || book.categoryLabel}｜${book.author} / ${book.publisher}`,
+      ];
+      if (book.tpmlCallNo) {
+        parts.push(`   - 索書號：${book.tpmlCallNo}`);
+      }
+      parts.push(`   - ${urlLabel}：${url}`);
+      if (fb.note && fb.note.trim()) {
+        parts.push(`   - 備註：${fb.note.trim()}`);
+      }
+      if (extraTag) {
+        parts.push(`   - 說明：${extraTag}`);
+      }
+      return parts.join("\n");
+    }
+
+    function buildBorrowPrompt(opts = {}) {
+      const prefs = { ...state.promptPrefs, ...opts };
+      const limit = Math.max(1, Math.min(20, Number(prefs.limit) || 5));
+      const maxQueue = Math.max(0, Math.min(99, Number(prefs.maxQueue) || 0));
+      const spreadSeries = prefs.spreadSeries !== false;
+      const pickupBranch = (prefs.pickupBranch || "").trim();
+      const extraNote = (prefs.extraNote || "").trim();
+
+      const plan = planReservationBatch(prefs);
+      if (plan.candidates.length === 0) return "";
+
+      const lines = [
+        `請幫我到臺北市立圖書館館藏系統（https://book.tpml.edu.tw/）線上預約以下繪本，本輪目標預約最多 ${limit} 本。`,
+        "",
+        "【登入與驗證提醒】",
+        "1. 請先確認目前瀏覽器是否已登入臺北市立圖書館／台北通帳號；若尚未登入或遇到圖形驗證碼／QR Code 登入畫面，請先暫停並通知我手動完成登入後再繼續。",
+        "",
+        "【預約規則】",
+      ];
+
+      if (spreadSeries) {
+        lines.push("- 嚴格遵守「同一系列每次最多只預約 1 本」原則，讓孩子每次借到的書題材多元。");
+      } else {
+        lines.push("- 請依下方清單順序逐一檢查館藏並預約，直到達成目標冊數或清單結束。");
+      }
+
+      const skipQueueClause = maxQueue > 0 ? `、或預約排隊超過 ${maxQueue} 人` : "";
+      lines.push(`- 若遇到無館藏、目前不可預約、已在借閱／預約中${skipQueueClause}，請略過該本並從「備選遞補清單」依序遞補${spreadSeries ? "（遞補時仍請避開與本輪已預約成功書籍相同的系列）" : ""}。`);
+      lines.push(pickupBranch
+        ? `- 取書館別：請選擇「${pickupBranch}」。`
+        : "- 取書館別：請沿用帳號預設分館；若系統未自動帶入請先詢問我。");
+      if (extraNote) {
+        lines.push(`- 額外指示：${extraNote}`);
+      }
+
+      lines.push("");
+      lines.push(`【本輪優先預約清單（共 ${plan.primary.length} 本，涵蓋 ${plan.distinctPrimarySeries} 個不同系列）】`);
+      plan.primary.forEach((b, i) => {
+        lines.push(formatPromptBookLine(i + 1, b));
+      });
+
+      if (plan.backups.length > 0) {
+        lines.push("");
+        lines.push(`【備選遞補清單（共 ${plan.backups.length} 本；若優先清單無法預約再依序遞補）】`);
+        plan.backups.forEach(({ book, sameSeriesInPrimary }, i) => {
+          const note = sameSeriesInPrimary
+            ? "與本輪優先清單同系列，建議下一輪再借；僅在前面缺書且無其他系列可補時才預約"
+            : "";
+          lines.push(formatPromptBookLine(i + 1, book, note));
+        });
+      }
+
+      lines.push("");
+      lines.push("【完成回報格式】");
+      lines.push("預約完成後請以簡潔表格回報每本書的結果（書名｜狀態：成功預約或跳過原因｜排隊人數｜取書館），並告訴我帳號目前剩餘可預約冊數。");
+
+      return lines.join("\n");
+    }
+
+    function renderPromptModal(opts = {}) {
+      const p = state.promptPrefs;
+      if (!opts.skipInputSync) {
+        els.promptSourceSelect.value = p.source || "wishlist";
+        els.promptLimitInput.value = String(p.limit || 5);
+        els.promptBranchInput.value = p.pickupBranch || "";
+        els.promptMaxQueueInput.value = String(p.maxQueue != null ? p.maxQueue : 10);
+        els.promptSpreadSeries.checked = p.spreadSeries !== false;
+        els.promptExcludeBorrowed.checked = p.excludeBorrowed !== false;
+        els.promptExtraInput.value = p.extraNote || "";
+      }
+
+      const plan = planReservationBatch(p);
+      if (plan.candidates.length === 0) {
+        els.promptBatchPreview.innerHTML = `<span class="font-semibold text-[var(--foreground)]">目前來源沒有符合條件的書籍</span> — 請先加入「借書清單」或標記「喜歡」，或切換上方書單來源。`;
+        els.rotatePromptBtn.disabled = true;
+        els.copyPromptBtn.disabled = true;
+        els.promptOutput.value = "";
+        els.promptOutput.placeholder = "請先選取至少一本書以產生預約 Prompt...";
+        return;
+      }
+
+      const primaryNames = plan.primary.map(b => `《${escapeHtml(b.title)}》`).join("、");
+      els.promptBatchPreview.innerHTML = `
+        <div class="font-semibold text-[var(--foreground)]">本輪優先 ${plan.primary.length} 本（${plan.distinctPrimarySeries} 個不同系列），備選遞補 ${plan.backups.length} 本（共 ${plan.candidates.length} 本候選）</div>
+        <div class="mt-1 text-[var(--muted-foreground)] leading-relaxed">優先順序：${primaryNames}</div>
+      `;
+      els.rotatePromptBtn.disabled = plan.candidates.length <= 1;
+      els.copyPromptBtn.disabled = false;
+      els.promptOutput.value = buildBorrowPrompt(p);
+    }
+
+    function openPromptModal(defaultSource) {
+      if (defaultSource) {
+        state.promptPrefs.source = defaultSource;
+        savePromptPrefs();
+      }
+      renderPromptModal();
+      els.promptModal.classList.remove("hidden");
+      els.promptModal.classList.add("flex");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closePromptModal() {
+      els.promptModal.classList.add("hidden");
+      els.promptModal.classList.remove("flex");
+      document.body.style.overflow = "";
     }
 
     // Cloud Sync Engine
@@ -1902,15 +2300,22 @@
                 : ""}
 
               <div class="mt-auto pt-2.5 border-t border-[var(--border)] flex items-center justify-between gap-2">
-                <span class="text-xs font-semibold text-[var(--link)]">查看封面與內頁 →</span>
-                <button type="button" data-wishlist-btn="${escapeHtml(b.id)}"
-                  class="px-2.5 py-1.5 rounded-lg text-xs font-semibold border transition-colors cursor-pointer ${
-                    inList
-                      ? "bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]"
-                      : "bg-[var(--card)] text-[var(--foreground)] border-[var(--border)] hover:bg-[var(--secondary)]"
-                  }">
-                  ${inList ? "已加入清單" : "+ 借書清單"}
-                </button>
+                <span class="text-xs font-semibold text-[var(--link)] truncate">查看封面與內頁 →</span>
+                <div class="flex items-center gap-1.5 shrink-0">
+                  <a href="${escapeHtml(getTpmlUrl(b))}" target="_blank" rel="noopener noreferrer" data-tpml-link="${escapeHtml(b.id)}"
+                    title="${b.tpmlUrl ? "開啟北市圖館藏詳情頁" : "前往北市圖搜尋館藏"}"
+                    class="px-2 py-1.5 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--card)] text-[var(--link)] hover:bg-[var(--secondary)] transition-colors shrink-0">
+                    北市圖 ↗
+                  </a>
+                  <button type="button" data-wishlist-btn="${escapeHtml(b.id)}"
+                    class="px-2.5 py-1.5 rounded-lg text-xs font-semibold border transition-colors cursor-pointer shrink-0 ${
+                      inList
+                        ? "bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]"
+                        : "bg-[var(--card)] text-[var(--foreground)] border-[var(--border)] hover:bg-[var(--secondary)]"
+                    }">
+                    ${inList ? "已加入清單" : "+ 借書清單"}
+                  </button>
+                </div>
               </div>
             </div>
           </article>
@@ -1974,6 +2379,20 @@
 
       els.modalCategory.textContent = book.categoryLabel;
       els.modalLanguage.textContent = book.language;
+      if (book.seriesName) {
+        els.modalSeries.textContent = `系列：${book.seriesName}`;
+        els.modalSeries.classList.remove("hidden");
+      } else {
+        els.modalSeries.classList.add("hidden");
+      }
+      if (book.tpmlCallNo) {
+        els.modalCallno.textContent = `索書號：${book.tpmlCallNo}`;
+        els.modalCallno.classList.remove("hidden");
+      } else {
+        els.modalCallno.classList.add("hidden");
+      }
+      els.modalTpmlLink.href = getTpmlUrl(book);
+      els.modalTpmlLink.textContent = book.tpmlUrl ? "北市圖直達頁 ↗" : "北市圖搜尋 ↗";
       els.modalTitle.textContent = book.title;
       els.modalMeta.textContent = `${book.author} ・ ${book.publisher}`;
       els.modalWhy.textContent = book.whyRecommend;
@@ -2068,8 +2487,13 @@
                 <div class="text-sm font-semibold text-[var(--foreground)] truncate">${escapeHtml(b.title)}</div>
                 <div class="text-xs text-[var(--muted-foreground)] truncate">${escapeHtml(b.author)} ・ ${escapeHtml(b.publisher)}</div>
               </div>
+              <a href="${escapeHtml(getTpmlUrl(b))}" target="_blank" rel="noopener noreferrer"
+                title="${b.tpmlUrl ? "開啟北市圖館藏詳情頁" : "前往北市圖搜尋館藏"}"
+                class="px-2 py-1 rounded-md text-xs font-medium text-[var(--link)] hover:bg-[var(--card)] shrink-0">
+                北市圖 ↗
+              </a>
               <button type="button" data-remove-wishlist="${escapeHtml(b.id)}" aria-label="移除 ${escapeHtml(b.title)}"
-                class="px-2 py-1 rounded-md text-xs text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--card)] cursor-pointer">
+                class="px-2 py-1 rounded-md text-xs text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--card)] shrink-0 cursor-pointer">
                 移除
               </button>
             </div>`;
@@ -2288,6 +2712,7 @@
     });
 
     els.grid.addEventListener("click", e => {
+      if (e.target.closest("[data-tpml-link]")) return;
       const fbBtn = e.target.closest("[data-fb-action]");
       if (fbBtn) {
         e.stopPropagation();
@@ -2491,11 +2916,71 @@
       showToast("已清空所有回饋標記");
     });
 
+    els.openPromptFromWishlistBtn.addEventListener("click", () => {
+      closeDrawer();
+      openPromptModal("wishlist");
+    });
+
+    els.openPromptFromFeedbackBtn.addEventListener("click", () => {
+      closeFeedbackDrawer();
+      openPromptModal("liked_unborrowed");
+    });
+
+    els.closePromptBtn.addEventListener("click", closePromptModal);
+    els.promptModal.addEventListener("click", e => {
+      if (e.target === els.promptModal) closePromptModal();
+    });
+
+    function handlePromptPrefsChange({ resetRotation = false } = {}) {
+      const parsedLimit = parseInt(els.promptLimitInput.value, 10);
+      const parsedQueue = parseInt(els.promptMaxQueueInput.value, 10);
+      state.promptPrefs = {
+        source: els.promptSourceSelect.value || "wishlist",
+        limit: Number.isFinite(parsedLimit) ? Math.max(1, Math.min(20, parsedLimit)) : 5,
+        pickupBranch: els.promptBranchInput.value.trim(),
+        maxQueue: Number.isFinite(parsedQueue) ? Math.max(0, Math.min(99, parsedQueue)) : 10,
+        spreadSeries: Boolean(els.promptSpreadSeries.checked),
+        excludeBorrowed: Boolean(els.promptExcludeBorrowed.checked),
+        extraNote: els.promptExtraInput.value.trim(),
+      };
+      if (resetRotation) state.promptRotationOffset = 0;
+      savePromptPrefs();
+      renderPromptModal({ skipInputSync: true });
+    }
+
+    els.promptSourceSelect.addEventListener("change", () => handlePromptPrefsChange({ resetRotation: true }));
+    els.promptLimitInput.addEventListener("input", () => handlePromptPrefsChange());
+    els.promptBranchInput.addEventListener("input", () => handlePromptPrefsChange());
+    els.promptMaxQueueInput.addEventListener("input", () => handlePromptPrefsChange());
+    els.promptSpreadSeries.addEventListener("change", () => handlePromptPrefsChange({ resetRotation: true }));
+    els.promptExcludeBorrowed.addEventListener("change", () => handlePromptPrefsChange({ resetRotation: true }));
+    els.promptExtraInput.addEventListener("input", () => handlePromptPrefsChange());
+
+    els.rotatePromptBtn.addEventListener("click", () => {
+      state.promptRotationOffset++;
+      renderPromptModal({ skipInputSync: true });
+    });
+
+    els.resetPromptBtn.addEventListener("click", () => {
+      renderPromptModal({ skipInputSync: true });
+      showToast("已依目前設定重新產生 Prompt");
+    });
+
+    els.copyPromptBtn.addEventListener("click", async () => {
+      const text = els.promptOutput.value.trim();
+      if (!text) {
+        showToast("目前清單沒有符合條件的書可產生 Prompt");
+        return;
+      }
+      await copyTextSafe(text, "已複製 Gemini Task 自動預約 Prompt！", "無法自動複製，請手動全選文字框內容");
+    });
+
     document.addEventListener("keydown", e => {
       const tag = (document.activeElement && document.activeElement.tagName) || "";
       const isTyping = ["INPUT", "TEXTAREA", "SELECT"].includes(tag);
       if (e.key === "Escape") {
-        if (!els.syncModal.classList.contains("hidden")) closeSyncModal();
+        if (!els.promptModal.classList.contains("hidden")) closePromptModal();
+        else if (!els.syncModal.classList.contains("hidden")) closeSyncModal();
         else if (!els.modal.classList.contains("hidden")) closeModal();
         else if (!els.feedbackDrawer.classList.contains("hidden")) closeFeedbackDrawer();
         else if (!els.drawer.classList.contains("hidden")) closeDrawer();
@@ -2544,6 +3029,7 @@
     els.retryLoadBtn.addEventListener("click", loadBooks);
 
     window.__buildFeedbackText = buildFeedbackText;
+    window.__buildBorrowPrompt = buildBorrowPrompt;
     window.__getSyncState = () => ({
       syncConfig: state.syncConfig,
       syncStatus: state.syncStatus,

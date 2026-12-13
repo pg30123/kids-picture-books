@@ -20,7 +20,9 @@
       "images/b01/int_1.webp",
       "images/b01/int_2.webp",
       "images/b01/int_3.webp"
-    ]
+    ],
+    "seriesName": "超人氣車車出任務",
+    "tpmlQuery": "雲梯車威威出任務"
   },
   {
     "id": "b02",
@@ -43,7 +45,9 @@
       "images/b02/int_1.webp",
       "images/b02/int_2.webp",
       "images/b02/int_3.webp"
-    ]
+    ],
+    "seriesName": "超人氣車車出任務",
+    "tpmlQuery": "警車阿龍出任務"
   },
   {
     "id": "b03",
@@ -66,7 +70,11 @@
       "images/b03/int_1.webp",
       "images/b03/int_2.webp",
       "images/b03/int_3.webp"
-    ]
+    ],
+    "seriesName": "鈴木守《ㄅㄨㄅㄨ，車子來了》",
+    "tpmlQuery": "車子蓋房子",
+    "tpmlUrl": "https://book.tpml.edu.tw/bookDetail/823254",
+    "tpmlCallNo": "861.599 8430"
   },
   {
     "id": "b04",
@@ -89,7 +97,11 @@
       "images/b04/int_1.webp",
       "images/b04/int_2.webp",
       "images/b04/int_3.webp"
-    ]
+    ],
+    "seriesName": "鈴木守《ㄅㄨㄅㄨ，車子來了》",
+    "tpmlQuery": "車子修馬路",
+    "tpmlUrl": "https://book.tpml.edu.tw/bookDetail/823258",
+    "tpmlCallNo": "861.599 8430"
   },
   {
     "id": "b05",
@@ -112,7 +124,11 @@
       "images/b05/int_1.webp",
       "images/b05/int_2.webp",
       "images/b05/int_3.webp"
-    ]
+    ],
+    "seriesName": "微風谷",
+    "tpmlQuery": "微風谷醫護英雄忙碌的一天",
+    "tpmlUrl": "https://book.tpml.edu.tw/bookDetail/907607",
+    "tpmlCallNo": "410.1655 4422"
   },
   {
     "id": "b06",
@@ -134,7 +150,9 @@
     "interiors": [
       "images/b06/int_1.webp",
       "images/b06/int_2.webp"
-    ]
+    ],
+    "seriesName": "樂高城市推拉轉",
+    "tpmlQuery": "消防隊：推拉轉"
   },
   {
     "id": "b07",
@@ -156,7 +174,9 @@
     "interiors": [
       "images/b07/int_1.webp",
       "images/b07/int_2.webp"
-    ]
+    ],
+    "seriesName": "樂高城市推拉轉",
+    "tpmlQuery": "警察巡邏：推拉轉"
   },
   {
     "id": "b08",
@@ -178,7 +198,9 @@
     "interiors": [
       "images/b08/int_1.webp",
       "images/b08/int_2.webp"
-    ]
+    ],
+    "seriesName": "樂高城市推拉轉",
+    "tpmlQuery": "保護野生動物：推拉轉"
   },
   {
     "id": "b09",
@@ -199,7 +221,11 @@
     "cover": "images/b09/cover.webp",
     "interiors": [
       "images/b09/int_1.webp"
-    ]
+    ],
+    "seriesName": "出發旅行囉！翻翻書",
+    "tpmlQuery": "出發旅行囉 火車篇",
+    "tpmlUrl": "https://book.tpml.edu.tw/bookDetail/580183",
+    "tpmlCallNo": "878.599 1716"
   },
   {
     "id": "b10",
@@ -222,7 +248,11 @@
       "images/b10/int_1.webp",
       "images/b10/int_2.webp",
       "images/b10/int_3.webp"
-    ]
+    ],
+    "seriesName": "平木光枝寶寶操作書",
+    "tpmlQuery": "車子回家囉",
+    "tpmlUrl": "https://book.tpml.edu.tw/bookDetail/928947",
+    "tpmlCallNo": "++ 1494"
   },
   {
     "id": "b11",
@@ -243,7 +273,9 @@
     "cover": "images/b11/cover.webp",
     "interiors": [
       "images/b11/int_1.webp"
-    ]
+    ],
+    "seriesName": "平木光枝寶寶操作書",
+    "tpmlQuery": "動物愛跳舞"
   },
   {
     "id": "b12",
@@ -266,7 +298,11 @@
       "images/b12/int_1.webp",
       "images/b12/int_2.webp",
       "images/b12/int_3.webp"
-    ]
+    ],
+    "seriesName": "帕可音樂有聲書",
+    "tpmlQuery": "帕可好愛交響樂",
+    "tpmlUrl": "https://book.tpml.edu.tw/bookDetail/551168",
+    "tpmlCallNo": "910 6024"
   },
   {
     "id": "b13",
@@ -289,7 +325,9 @@
       "images/b13/int_1.webp",
       "images/b13/int_2.webp",
       "images/b13/int_3.webp"
-    ]
+    ],
+    "seriesName": "帕可音樂有聲書",
+    "tpmlQuery": "帕可好愛搖滾樂"
   },
   {
     "id": "b14",
@@ -312,7 +350,9 @@
       "images/b14/int_1.webp",
       "images/b14/int_2.webp",
       "images/b14/int_3.webp"
-    ]
+    ],
+    "seriesName": "帕可音樂有聲書",
+    "tpmlQuery": "帕可好愛迪斯可"
   },
   {
     "id": "b15",
@@ -334,7 +374,9 @@
     "interiors": [
       "images/b15/int_1.webp",
       "images/b15/int_2.webp"
-    ]
+    ],
+    "seriesName": "叮叮咚咚音樂會",
+    "tpmlQuery": "叮叮咚咚音樂會 嘟嘟樂團"
   },
   {
     "id": "b16",
@@ -353,7 +395,11 @@
     "whyRecommend": "寶寶把第一集《Cranky》續借了三個半月！這本 2025 年續集繼續用爆笑工程車故事談友情與接納。",
     "summary": "Cranky's construction site gets a new crane named Lefty—who is smiley, chatty, and the total opposite of Cranky! A hilarious, heartwarming story about big trucks, jealousy, and making new friends.",
     "cover": "images/b16/cover.webp",
-    "interiors": []
+    "interiors": [],
+    "seriesName": "Cranky 工程車英文繪本",
+    "tpmlQuery": "Cranky Makes a Friend",
+    "tpmlUrl": "https://book.tpml.edu.tw/bookDetail/896840",
+    "tpmlCallNo": "813.6 T772"
   },
   {
     "id": "b17",
@@ -376,7 +422,9 @@
       "images/b17/int_1.webp",
       "images/b17/int_2.webp",
       "images/b17/int_3.webp"
-    ]
+    ],
+    "seriesName": "竹下文子×鈴木守交通繪本",
+    "tpmlQuery": "公車來了"
   },
   {
     "id": "b18",
@@ -399,7 +447,9 @@
       "images/b18/int_1.webp",
       "images/b18/int_2.webp",
       "images/b18/int_3.webp"
-    ]
+    ],
+    "seriesName": "竹下文子×鈴木守交通繪本",
+    "tpmlQuery": "電車來了噹噹噹"
   },
   {
     "id": "b19",
@@ -422,7 +472,9 @@
       "images/b19/int_1.webp",
       "images/b19/int_2.webp",
       "images/b19/int_3.webp"
-    ]
+    ],
+    "seriesName": "竹下文子×鈴木守交通繪本",
+    "tpmlQuery": "快！快！宅急便"
   },
   {
     "id": "b20",
@@ -445,7 +497,9 @@
       "images/b20/int_1.webp",
       "images/b20/int_2.webp",
       "images/b20/int_3.webp"
-    ]
+    ],
+    "seriesName": "竹下文子×鈴木守交通繪本",
+    "tpmlQuery": "加油！警車"
   },
   {
     "id": "b21",
@@ -468,7 +522,9 @@
       "images/b21/int_1.webp",
       "images/b21/int_2.webp",
       "images/b21/int_3.webp"
-    ]
+    ],
+    "seriesName": "竹下文子×鈴木守交通繪本",
+    "tpmlQuery": "挖土機，出發"
   },
   {
     "id": "b22",
@@ -491,7 +547,9 @@
       "images/b22/int_1.webp",
       "images/b22/int_2.webp",
       "images/b22/int_3.webp"
-    ]
+    ],
+    "seriesName": "工藤紀子・野貓軍團",
+    "tpmlQuery": "野貓軍團開火車"
   },
   {
     "id": "b23",
@@ -512,7 +570,9 @@
     "cover": "images/b23/cover.webp",
     "interiors": [
       "images/b23/int_1.webp"
-    ]
+    ],
+    "seriesName": "工藤紀子・野貓軍團",
+    "tpmlQuery": "野貓軍團飛上天"
   },
   {
     "id": "b24",
@@ -535,7 +595,9 @@
       "images/b24/int_1.webp",
       "images/b24/int_2.webp",
       "images/b24/int_3.webp"
-    ]
+    ],
+    "seriesName": "工藤紀子・野貓軍團",
+    "tpmlQuery": "野貓軍團烤麵包"
   },
   {
     "id": "b25",
@@ -558,7 +620,9 @@
       "images/b25/int_1.webp",
       "images/b25/int_2.webp",
       "images/b25/int_3.webp"
-    ]
+    ],
+    "seriesName": "布萊恩・畢格斯「好多好多」",
+    "tpmlQuery": "好多好多車"
   },
   {
     "id": "b26",
@@ -581,7 +645,9 @@
       "images/b26/int_1.webp",
       "images/b26/int_2.webp",
       "images/b26/int_3.webp"
-    ]
+    ],
+    "seriesName": "布萊恩・畢格斯「好多好多」",
+    "tpmlQuery": "好多好多飛機"
   },
   {
     "id": "b27",
@@ -604,7 +670,9 @@
       "images/b27/int_1.webp",
       "images/b27/int_2.webp",
       "images/b27/int_3.webp"
-    ]
+    ],
+    "seriesName": "布萊恩・畢格斯「好多好多」",
+    "tpmlQuery": "好多好多船"
   },
   {
     "id": "b28",
@@ -626,7 +694,9 @@
     "interiors": [
       "images/b28/int_1.webp",
       "images/b28/int_2.webp"
-    ]
+    ],
+    "seriesName": "Little Blue Truck",
+    "tpmlQuery": "Little Blue Truck"
   },
   {
     "id": "b29",
@@ -647,7 +717,9 @@
     "cover": "images/b29/cover.webp",
     "interiors": [
       "images/b29/int_1.webp"
-    ]
+    ],
+    "seriesName": "水滴古典音樂故事有聲書",
+    "tpmlQuery": "聖桑動物狂歡節音樂故事"
   },
   {
     "id": "b30",
@@ -670,7 +742,9 @@
       "images/b30/int_1.webp",
       "images/b30/int_2.webp",
       "images/b30/int_3.webp"
-    ]
+    ],
+    "seriesName": "水滴古典音樂故事有聲書",
+    "tpmlQuery": "韋瓦第四季音樂故事"
   },
   {
     "id": "b31",
@@ -692,7 +766,9 @@
     "interiors": [
       "images/b31/int_1.webp",
       "images/b31/int_2.webp"
-    ]
+    ],
+    "seriesName": "水滴古典音樂故事有聲書",
+    "tpmlQuery": "柴可夫斯基胡桃鉗音樂故事"
   },
   {
     "id": "b32",
@@ -715,7 +791,9 @@
       "images/b32/int_1.webp",
       "images/b32/int_2.webp",
       "images/b32/int_3.webp"
-    ]
+    ],
+    "seriesName": "小寶貝的音樂會",
+    "tpmlQuery": "小寶貝的音樂會 認識管弦樂團"
   },
   {
     "id": "b33",
@@ -738,7 +816,9 @@
       "images/b33/int_1.webp",
       "images/b33/int_2.webp",
       "images/b33/int_3.webp"
-    ]
+    ],
+    "seriesName": "小小音樂家的管弦樂之旅",
+    "tpmlQuery": "小小音樂家的管弦樂之旅"
   },
   {
     "id": "b34",
@@ -761,7 +841,9 @@
       "images/b34/int_1.webp",
       "images/b34/int_2.webp",
       "images/b34/int_3.webp"
-    ]
+    ],
+    "seriesName": "臺灣麥克「大書」自然圖鑑",
+    "tpmlQuery": "野獸大書"
   },
   {
     "id": "b35",
@@ -782,7 +864,9 @@
     "cover": "images/b35/cover.webp",
     "interiors": [
       "images/b35/int_1.webp"
-    ]
+    ],
+    "seriesName": "臺灣麥克「大書」自然圖鑑",
+    "tpmlQuery": "海洋大書"
   },
   {
     "id": "b36",
@@ -805,7 +889,9 @@
       "images/b36/int_1.webp",
       "images/b36/int_2.webp",
       "images/b36/int_3.webp"
-    ]
+    ],
+    "seriesName": "臺灣麥克「大書」自然圖鑑",
+    "tpmlQuery": "蟲蟲大書"
   },
   {
     "id": "b37",
@@ -828,7 +914,9 @@
       "images/b37/int_1.webp",
       "images/b37/int_2.webp",
       "images/b37/int_3.webp"
-    ]
+    ],
+    "seriesName": "包姆與凱羅",
+    "tpmlQuery": "包姆與凱羅的星期天"
   },
   {
     "id": "b38",
@@ -851,7 +939,9 @@
       "images/b38/int_1.webp",
       "images/b38/int_2.webp",
       "images/b38/int_3.webp"
-    ]
+    ],
+    "seriesName": "包姆與凱羅",
+    "tpmlQuery": "包姆與凱羅購物記"
   },
   {
     "id": "b39",
@@ -874,7 +964,9 @@
       "images/b39/int_1.webp",
       "images/b39/int_2.webp",
       "images/b39/int_3.webp"
-    ]
+    ],
+    "seriesName": "艾瑞・卡爾經典繪本",
+    "tpmlQuery": "棕色的熊、棕色的熊，你在看什麼"
   },
   {
     "id": "b40",
@@ -896,7 +988,9 @@
     "interiors": [
       "images/b40/int_1.webp",
       "images/b40/int_2.webp"
-    ]
+    ],
+    "seriesName": "艾瑞・卡爾經典繪本",
+    "tpmlQuery": "好忙的蜘蛛"
   },
   {
     "id": "b41",
@@ -918,7 +1012,9 @@
     "interiors": [
       "images/b41/int_1.webp",
       "images/b41/int_2.webp"
-    ]
+    ],
+    "seriesName": "賴馬情緒成長繪本",
+    "tpmlQuery": "勇敢小火車"
   },
   {
     "id": "b42",
@@ -937,7 +1033,9 @@
     "whyRecommend": "寶寶把《菲菲生氣了》留了三個半月！《生氣王子》用幽默的親子衝突，提供超實用的「不生氣魔法口訣」。",
     "summary": "艾迪王子和國王爸爸好不容易要去夢想中的遊樂園，一路上卻因為起床氣、穿衣服、買東西接連爆發怒氣！這對父子能學會深呼吸、念出「不生氣魔法歌」順利開玩嗎？",
     "cover": "images/b42/cover.webp",
-    "interiors": []
+    "interiors": [],
+    "seriesName": "賴馬情緒成長繪本",
+    "tpmlQuery": "生氣王子"
   },
   {
     "id": "b43",
@@ -960,7 +1058,9 @@
       "images/b43/int_1.webp",
       "images/b43/int_2.webp",
       "images/b43/int_3.webp"
-    ]
+    ],
+    "seriesName": "賴馬情緒成長繪本",
+    "tpmlQuery": "愛哭公主"
   },
   {
     "id": "b44",
@@ -983,7 +1083,9 @@
       "images/b44/int_1.webp",
       "images/b44/int_2.webp",
       "images/b44/int_3.webp"
-    ]
+    ],
+    "seriesName": "莫・威樂鴿子系列",
+    "tpmlQuery": "別讓鴿子開公車"
   },
   {
     "id": "b45",
@@ -1004,7 +1106,9 @@
     "cover": "images/b45/cover.webp",
     "interiors": [
       "images/b45/int_1.webp"
-    ]
+    ],
+    "seriesName": "工藤紀子・小雞系列",
+    "tpmlQuery": "小雞逛超市"
   },
   {
     "id": "b46",
@@ -1027,7 +1131,9 @@
       "images/b46/int_1.webp",
       "images/b46/int_2.webp",
       "images/b46/int_3.webp"
-    ]
+    ],
+    "seriesName": "工藤紀子・小雞系列",
+    "tpmlQuery": "小雞去露營"
   },
   {
     "id": "b47",
@@ -1046,6 +1152,8 @@
     "whyRecommend": "和寶寶很愛的英文繪本《Cranky》風格最像！同樣用幽默搞笑的畫風陪伴孩子接納「今天就是心情有點煩」。",
     "summary": "Jim Panzee wakes up in a bad mood for no reason at all. Even though all his jungle friends offer silly advice to cheer him up, Jim realizes it's totally okay to just feel grumpy for a little while.",
     "cover": "images/b47/cover.webp",
-    "interiors": []
+    "interiors": [],
+    "seriesName": "Grumpy Monkey",
+    "tpmlQuery": "Grumpy Monkey"
   }
 ]
