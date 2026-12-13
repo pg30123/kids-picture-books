@@ -1,0 +1,2008 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>繪本與知識書推薦圖鑑・47 本精選書單</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --background: #faf9f6;
+      --card: #ffffff;
+      --secondary: #f2efe9;
+      --border: #e5e1d8;
+      --card-border: #e5e1d8;
+      --foreground: #1f1d1a;
+      --muted-foreground: #66615a;
+      --primary: #2b5944;
+      --primary-foreground: #ffffff;
+      --link: #2b5944;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --background: #151618;
+        --card: #1e2024;
+        --secondary: #272a30;
+        --border: #32363f;
+        --card-border: #32363f;
+        --foreground: #f2f3f5;
+        --muted-foreground: #a4aab5;
+        --primary: #68b38d;
+        --primary-foreground: #0f1713;
+        --link: #7fc9a3;
+      }
+    }
+    :root[data-theme="dark"] {
+      --background: #151618;
+      --card: #1e2024;
+      --secondary: #272a30;
+      --border: #32363f;
+      --card-border: #32363f;
+      --foreground: #f2f3f5;
+      --muted-foreground: #a4aab5;
+      --primary: #68b38d;
+      --primary-foreground: #0f1713;
+      --link: #7fc9a3;
+    }
+    body {
+      font-family: "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", system-ui, -apple-system, sans-serif;
+      background-color: var(--background);
+      color: var(--foreground);
+      min-height: 100vh;
+    }
+    .line-clamp-2 {
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .book-shadow {
+      box-shadow: 0 6px 18px -4px rgba(0, 0, 0, 0.16), 0 2px 6px -1px rgba(0, 0, 0, 0.08);
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased selection:bg-[var(--primary)] selection:text-[var(--primary-foreground)]">
+  <!-- Header -->
+  <header class="border-b border-[var(--border)] bg-[var(--card)]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+      <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-4">
+        <div class="max-w-3xl">
+          <div class="flex flex-wrap items-center gap-2 mb-1.5">
+            <p class="text-xs font-semibold tracking-wide text-[var(--muted-foreground)]">
+              2025/12 – 2026/11 圖書館借閱紀錄分析・延伸推薦書單
+            </p>
+            <button id="theme-toggle-btn" type="button" aria-label="切換深淺色外觀"
+              class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs border border-[var(--border)] bg-[var(--secondary)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition-colors cursor-pointer">
+              <span id="theme-toggle-label">深／淺色</span>
+            </button>
+          </div>
+          <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-[var(--foreground)]">
+            親子繪本與知識書推薦圖鑑
+          </h1>
+          <p class="mt-2 text-sm text-[var(--muted-foreground)] leading-relaxed">
+            根據過去一年反覆續借超過三個月的最愛主題整理而成——從<strong>救援工程車與推拉轉機關</strong>、<strong>高音質古典音樂有聲書</strong>、<strong>真實尺度自然圖鑑</strong>到近期開始迷上的<strong>幽默與情緒故事</strong>。每張書卡皆可直接標記「喜歡／已借過／不喜歡」，綁定 Google 試算表後即可夫妻手機即時同步勾選。
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+          <div class="rounded-xl bg-[var(--secondary)] px-3.5 py-2 border border-[var(--border)]">
+            <div class="text-xs text-[var(--muted-foreground)]">總推薦書單</div>
+            <div class="text-lg font-bold text-[var(--foreground)]"><span id="stat-total">47</span> 本</div>
+          </div>
+          <div class="rounded-xl bg-[var(--secondary)] px-3.5 py-2 border border-[var(--border)]">
+            <div class="text-xs text-[var(--muted-foreground)]">含內頁實拍</div>
+            <div class="text-lg font-bold text-[var(--foreground)]"><span id="stat-interiors">44</span> 本</div>
+          </div>
+
+          <button id="open-sync-btn" type="button"
+            class="inline-flex items-center gap-2 rounded-xl bg-[var(--card)] text-[var(--foreground)] border border-[var(--border)] px-3.5 py-2.5 text-xs sm:text-sm font-semibold hover:bg-[var(--secondary)] transition-colors cursor-pointer">
+            <span id="sync-dot" class="w-2.5 h-2.5 rounded-full bg-slate-400 shrink-0" aria-hidden="true"></span>
+            <span id="sync-btn-label">雲端同步：未設定</span>
+          </button>
+
+          <button id="quick-sync-btn" type="button"
+            class="hidden inline-flex items-center gap-1.5 rounded-xl bg-[var(--card)] text-[var(--foreground)] border border-[var(--border)] px-3 py-2.5 text-xs sm:text-sm font-semibold hover:bg-[var(--secondary)] transition-colors cursor-pointer"
+            title="從 Google 試算表拉取最新進度">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+            </svg>
+            <span>立即同步</span>
+          </button>
+
+          <button id="open-wishlist-btn" type="button"
+            class="inline-flex items-center gap-2 rounded-xl bg-[var(--card)] text-[var(--foreground)] border border-[var(--border)] px-3.5 py-2.5 text-xs sm:text-sm font-semibold hover:bg-[var(--secondary)] transition-colors cursor-pointer">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z" />
+            </svg>
+            <span>借書清單 (<span id="wishlist-count">0</span>)</span>
+          </button>
+
+          <button id="open-feedback-btn" type="button"
+            class="inline-flex items-center gap-2 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] px-4 py-2.5 text-xs sm:text-sm font-semibold shadow-sm hover:opacity-90 transition-opacity cursor-pointer">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z" />
+            </svg>
+            <span>回饋彙整 (<span id="feedback-count">0</span>)</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Sticky Filter Toolbar (desktop/tablet only) -->
+  <div class="sm:sticky sm:top-0 z-30 border-b border-[var(--border)] bg-[var(--background)]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 space-y-3">
+      <!-- Category Pills -->
+      <div class="flex items-center gap-2 overflow-x-auto pb-1" role="tablist" aria-label="書籍分類篩選">
+        <button type="button" data-category-btn="all"
+          class="shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold border transition-colors cursor-pointer">
+          全部 47
+        </button>
+        <button type="button" data-category-btn="series"
+          class="shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold border transition-colors cursor-pointer">
+          同系列補齊 16
+        </button>
+        <button type="button" data-category-btn="vehicles"
+          class="shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold border transition-colors cursor-pointer">
+          車車與交通工具 12
+        </button>
+        <button type="button" data-category-btn="music"
+          class="shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold border transition-colors cursor-pointer">
+          音樂與有聲書 5
+        </button>
+        <button type="button" data-category-btn="animals"
+          class="shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold border transition-colors cursor-pointer">
+          動物與自然探索 7
+        </button>
+        <button type="button" data-category-btn="emotions"
+          class="shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold border transition-colors cursor-pointer">
+          情緒生活與幽默故事 7
+        </button>
+      </div>
+
+      <!-- Search + Toggles -->
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+        <div class="relative flex-1 max-w-md">
+          <svg class="w-4 h-4 text-[var(--muted-foreground)] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z" />
+          </svg>
+          <input id="search-input" type="search" placeholder="搜尋書名、作者、出版社、野貓、消防車、有聲書..."
+            class="w-full pl-9 pr-3 py-2 text-xs sm:text-sm rounded-lg bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] placeholder:text-[var(--muted-foreground)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]" />
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <div class="inline-flex rounded-lg border border-[var(--border)] bg-[var(--card)] p-0.5 text-xs" role="group" aria-label="語言篩選">
+            <button type="button" data-lang-btn="all" class="px-2.5 py-1.5 rounded-md font-medium transition-colors cursor-pointer">全部語言</button>
+            <button type="button" data-lang-btn="zh" class="px-2.5 py-1.5 rounded-md font-medium transition-colors cursor-pointer">中文</button>
+            <button type="button" data-lang-btn="en" class="px-2.5 py-1.5 rounded-md font-medium transition-colors cursor-pointer">英文</button>
+          </div>
+
+          <button id="toggle-interior-only" type="button" aria-pressed="false"
+            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] hover:bg-[var(--secondary)] transition-colors cursor-pointer">
+            <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+            </svg>
+            <span>僅顯示有內頁照片</span>
+          </button>
+
+          <span id="visible-count-label" class="text-xs text-[var(--muted-foreground)] px-1">載入中...</span>
+        </div>
+      </div>
+
+      <!-- Status Triage Filters -->
+      <div class="flex flex-wrap items-center justify-between gap-2 pt-0.5">
+        <div class="flex items-center gap-1.5 overflow-x-auto pb-0.5 text-xs whitespace-nowrap" role="group" aria-label="標記狀態篩選">
+          <button type="button" data-status-btn="all" class="shrink-0 px-3 py-1.5 rounded-lg font-semibold border transition-colors cursor-pointer">
+            全部狀態
+          </button>
+          <button type="button" data-status-btn="unmarked" class="shrink-0 px-3 py-1.5 rounded-lg font-semibold border transition-colors cursor-pointer">
+            未標記 <span data-status-count="unmarked">47</span>
+          </button>
+          <button type="button" data-status-btn="like" class="shrink-0 px-3 py-1.5 rounded-lg font-semibold border transition-colors cursor-pointer">
+            喜歡 <span data-status-count="like">0</span>
+          </button>
+          <button type="button" data-status-btn="borrowed" class="shrink-0 px-3 py-1.5 rounded-lg font-semibold border transition-colors cursor-pointer">
+            已借過 <span data-status-count="borrowed">0</span>
+          </button>
+          <button type="button" data-status-btn="dislike" class="shrink-0 px-3 py-1.5 rounded-lg font-semibold border transition-colors cursor-pointer">
+            不喜歡 <span data-status-count="dislike">0</span>
+          </button>
+        </div>
+
+        <button id="toggle-hide-triaged" type="button" aria-pressed="false"
+          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] hover:bg-[var(--secondary)] transition-colors cursor-pointer">
+          <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21" />
+          </svg>
+          <span>隱藏已借過／不喜歡</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Grid -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+    <div id="loading-state" class="py-16 text-center rounded-2xl border border-[var(--border)] bg-[var(--card)]">
+      <p class="text-sm font-semibold text-[var(--foreground)]">正在載入 47 本推薦書單與圖片...</p>
+    </div>
+
+    <div id="error-state" class="hidden py-16 text-center rounded-2xl border border-[var(--border)] bg-[var(--card)]">
+      <p class="text-base font-semibold text-[var(--foreground)]">書單資料載入失敗</p>
+      <p id="error-state-msg" class="mt-1 text-xs text-[var(--muted-foreground)]">請檢查網路連線後重試。</p>
+      <button id="retry-load-btn" type="button"
+        class="mt-4 px-4 py-2 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 cursor-pointer">
+        重新載入
+      </button>
+    </div>
+
+    <div id="books-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5"></div>
+
+    <div id="empty-state" class="hidden py-16 text-center rounded-2xl border border-[var(--border)] bg-[var(--card)]">
+      <p class="text-base font-semibold text-[var(--foreground)]">找不到符合條件的書籍</p>
+      <p class="mt-1 text-xs text-[var(--muted-foreground)]">試試看清除搜尋關鍵字或切換回「全部」分類。</p>
+      <button id="reset-filters-btn" type="button"
+        class="mt-4 px-4 py-2 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 cursor-pointer">
+        重設所有篩選條件
+      </button>
+    </div>
+  </main>
+
+  <!-- Book Detail Modal -->
+  <div id="detail-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6 bg-black/55 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div id="modal-panel" class="relative w-full max-w-5xl max-h-[92vh] overflow-y-auto rounded-2xl bg-[var(--card)] border border-[var(--card-border)] shadow-2xl">
+      <button id="modal-close-btn" type="button" aria-label="關閉書籍詳情"
+        class="absolute right-3 top-3 z-20 inline-flex items-center justify-center w-9 h-9 rounded-full bg-[var(--card)] shadow-sm border border-[var(--border)] text-[var(--foreground)] hover:bg-[var(--secondary)] cursor-pointer">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12">
+        <!-- Left Gallery -->
+        <div class="lg:col-span-7 bg-[var(--secondary)] p-4 sm:p-6 flex flex-col gap-3 border-b lg:border-b-0 lg:border-r border-[var(--border)]">
+          <div id="modal-stage" class="relative rounded-xl bg-[var(--card)] border border-[var(--border)] min-h-[280px] sm:min-h-[380px] max-h-[58vh] overflow-auto flex items-center justify-center p-3">
+            <img id="modal-main-img" src="" alt="" class="max-h-[52vh] w-auto max-w-full object-contain rounded book-shadow transition-all duration-150" />
+          </div>
+
+          <div class="flex items-center justify-between gap-2 text-xs">
+            <div class="flex items-center gap-1.5">
+              <button id="modal-prev-img" type="button" class="px-2.5 py-1.5 rounded-lg bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] hover:opacity-80 disabled:opacity-40 cursor-pointer">上一張</button>
+              <button id="modal-next-img" type="button" class="px-2.5 py-1.5 rounded-lg bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] hover:opacity-80 disabled:opacity-40 cursor-pointer">下一張</button>
+              <span id="modal-img-caption" class="ml-1.5 font-medium text-[var(--muted-foreground)]">實體封面</span>
+            </div>
+            <button id="modal-zoom-btn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] hover:opacity-80 font-medium cursor-pointer">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M14 8v6m-3-3h6M17 11a6 6 0 11-12 0 6 6 0 0112 0z" />
+              </svg>
+              <span id="modal-zoom-label">放大檢視內頁</span>
+            </button>
+          </div>
+
+          <!-- Thumbnail Strip -->
+          <div id="modal-thumbs" class="flex items-center gap-2 overflow-x-auto pt-1 pb-1"></div>
+        </div>
+
+        <!-- Right Info -->
+        <div class="lg:col-span-5 p-5 sm:p-6 flex flex-col gap-4">
+          <div class="pr-8">
+            <div class="flex flex-wrap items-center gap-2 text-xs mb-2">
+              <span id="modal-category" class="px-2.5 py-0.5 rounded-full bg-[var(--secondary)] text-[var(--foreground)] font-semibold border border-[var(--border)]"></span>
+              <span id="modal-language" class="px-2.5 py-0.5 rounded-full bg-[var(--card)] text-[var(--muted-foreground)] border border-[var(--border)]"></span>
+            </div>
+            <h2 id="modal-title" class="text-xl font-bold text-[var(--foreground)] leading-snug"></h2>
+            <p id="modal-meta" class="mt-1 text-xs sm:text-sm text-[var(--muted-foreground)]"></p>
+          </div>
+
+          <div class="rounded-xl bg-[var(--secondary)] border border-[var(--border)] p-3.5">
+            <div class="text-xs font-bold text-[var(--foreground)] mb-1">推薦亮點</div>
+            <p id="modal-why" class="text-xs sm:text-sm text-[var(--foreground)] leading-relaxed"></p>
+          </div>
+
+          <div>
+            <div class="text-xs font-bold text-[var(--muted-foreground)] mb-1">書籍簡介</div>
+            <p id="modal-summary" class="text-xs sm:text-sm text-[var(--foreground)] leading-relaxed"></p>
+          </div>
+
+          <div id="modal-tags" class="flex flex-wrap gap-1.5"></div>
+
+          <div class="rounded-xl bg-[var(--secondary)] border border-[var(--border)] p-3.5 space-y-2.5">
+            <div class="text-xs font-bold text-[var(--foreground)]">標記與備註（可複選「已借過」）</div>
+            <div class="grid grid-cols-3 gap-2">
+              <button id="modal-fb-like" type="button"
+                class="inline-flex items-center justify-center gap-1 px-2.5 py-2 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] hover:bg-[var(--secondary)] transition-colors cursor-pointer">
+                <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M14 10h4.764a2 2 0 011.789 2.894l-3.5 7A2 2 0 0115.263 21h-4.017c-.163 0-.326-.02-.485-.06L7 20m7-10V5a2 2 0 00-2-2h-.095c-.5 0-.905.405-.905.905 0 .714-.211 1.412-.608 2.006L7 11v9m7-10h-2M7 20H5a2 2 0 01-2-2v-6a2 2 0 012-2h2.5" />
+                </svg>
+                <span>喜歡</span>
+              </button>
+              <button id="modal-fb-borrowed" type="button"
+                class="inline-flex items-center justify-center gap-1 px-2.5 py-2 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] hover:bg-[var(--secondary)] transition-colors cursor-pointer">
+                <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                </svg>
+                <span>已借過</span>
+              </button>
+              <button id="modal-fb-dislike" type="button"
+                class="inline-flex items-center justify-center gap-1 px-2.5 py-2 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] hover:bg-[var(--secondary)] transition-colors cursor-pointer">
+                <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M10 14H5.236a2 2 0 01-1.789-2.894l3.5-7A2 2 0 018.736 3h4.018c.163 0 .326.02.485.06L17 4m-7 10v5a2 2 0 002 2h.095c.5 0 .905-.405.905-.905 0-.714.211-1.412.608-2.006L17 13V4m-7 10h2m5-10h2a2 2 0 012 2v6a2 2 0 01-2 2h-2.5" />
+                </svg>
+                <span>不喜歡</span>
+              </button>
+            </div>
+            <input id="modal-note-input" type="text" placeholder="補充備註（例：已借過超愛、太簡單、先不要英文版）"
+              class="w-full px-3 py-1.5 text-xs rounded-lg bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] placeholder:text-[var(--muted-foreground)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]" />
+          </div>
+
+          <div class="mt-auto pt-4 border-t border-[var(--border)] flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-1.5">
+              <button id="modal-prev-book" type="button" class="px-3 py-2 rounded-lg text-xs font-medium bg-[var(--secondary)] text-[var(--foreground)] hover:opacity-80 cursor-pointer">← 上一本</button>
+              <button id="modal-next-book" type="button" class="px-3 py-2 rounded-lg text-xs font-medium bg-[var(--secondary)] text-[var(--foreground)] hover:opacity-80 cursor-pointer">下一本 →</button>
+            </div>
+            <button id="modal-wishlist-btn" type="button"
+              class="px-4 py-2 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 transition-opacity cursor-pointer">
+              + 加入借書清單
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sync Settings Modal -->
+  <div id="sync-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6 bg-black/55 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="sync-modal-title">
+    <div class="relative w-full max-w-lg max-h-[92vh] overflow-y-auto rounded-2xl bg-[var(--card)] border border-[var(--card-border)] shadow-2xl p-5 sm:p-6 space-y-4">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <h2 id="sync-modal-title" class="text-lg font-bold text-[var(--foreground)]">Google 試算表雙向同步設定</h2>
+          <p class="text-xs text-[var(--muted-foreground)] mt-1 leading-relaxed">
+            設定完成後，您與太太在手機或電腦勾選「喜歡／已借過／不喜歡」、寫備註或加借書清單，都會即時同步至私密 Google 試算表。
+          </p>
+        </div>
+        <button id="close-sync-btn" type="button" aria-label="關閉同步設定"
+          class="w-8 h-8 shrink-0 inline-flex items-center justify-center rounded-full border border-[var(--border)] text-[var(--foreground)] hover:bg-[var(--secondary)] cursor-pointer">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div id="sync-status-detail" class="rounded-xl bg-[var(--secondary)] border border-[var(--border)] px-3.5 py-2.5 text-xs text-[var(--foreground)]">
+        目前狀態：尚未設定雲端同步（標記暫存於本機瀏覽器）
+      </div>
+
+      <div class="space-y-3">
+        <div>
+          <label for="sync-url-input" class="block text-xs font-semibold text-[var(--foreground)] mb-1">Google Apps Script 網址</label>
+          <input id="sync-url-input" type="url" placeholder="https://script.google.com/macros/s/.../exec"
+            class="w-full px-3 py-2 text-xs rounded-lg bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] placeholder:text-[var(--muted-foreground)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]" />
+        </div>
+        <div>
+          <label for="sync-token-input" class="block text-xs font-semibold text-[var(--foreground)] mb-1">夫妻通關密碼</label>
+          <input id="sync-token-input" type="text" placeholder="請貼上設定指南裡的通關密碼"
+            class="w-full px-3 py-2 text-xs rounded-lg bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] placeholder:text-[var(--muted-foreground)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]" />
+        </div>
+      </div>
+
+      <div class="space-y-2 pt-1">
+        <button id="sync-save-btn" type="button"
+          class="w-full px-4 py-2.5 rounded-xl text-sm font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 cursor-pointer">
+          儲存並連線測試
+        </button>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <button id="sync-pull-btn" type="button"
+            class="px-3 py-2 rounded-xl text-xs font-semibold border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] hover:bg-[var(--secondary)] disabled:opacity-40 cursor-pointer">
+            從試算表拉取最新進度
+          </button>
+          <button id="sync-push-btn" type="button"
+            class="px-3 py-2 rounded-xl text-xs font-semibold border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] hover:bg-[var(--secondary)] disabled:opacity-40 cursor-pointer">
+            將本機目前標記推送到試算表
+          </button>
+        </div>
+
+        <button id="copy-magic-link-btn" type="button"
+          class="w-full px-4 py-2.5 rounded-xl text-xs font-semibold border border-[var(--primary)] bg-[var(--secondary)] text-[var(--foreground)] hover:opacity-90 disabled:opacity-40 cursor-pointer">
+          複製太太專屬免設定連結（LINE 傳給她點開即同步）
+        </button>
+
+        <div id="magic-link-wrap" class="hidden space-y-1">
+          <label for="magic-link-preview" class="block text-xs text-[var(--muted-foreground)]">專屬免設定連結（可直接全選複製）</label>
+          <input id="magic-link-preview" type="text" readonly
+            class="w-full px-3 py-1.5 text-xs font-mono rounded-lg bg-[var(--secondary)] border border-[var(--border)] text-[var(--foreground)] focus:outline-none" />
+        </div>
+
+        <button id="sync-disconnect-btn" type="button"
+          class="w-full px-3 py-2 rounded-xl text-xs font-medium text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--secondary)] disabled:opacity-40 cursor-pointer">
+          中斷雲端連線
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Wishlist Slide-over Drawer -->
+  <div id="wishlist-drawer" class="fixed inset-0 z-50 hidden justify-end bg-black/50 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+    <div class="w-full max-w-md h-full bg-[var(--card)] border-l border-[var(--border)] flex flex-col shadow-2xl">
+      <div class="p-4 sm:p-5 border-b border-[var(--border)] flex items-center justify-between">
+        <div>
+          <h2 id="drawer-title" class="text-lg font-bold text-[var(--foreground)]">圖書館借書清單</h2>
+          <p class="text-xs text-[var(--muted-foreground)] mt-0.5">挑選想預約的繪本，可一鍵複製書單貼到備忘錄</p>
+        </div>
+        <button id="close-wishlist-btn" type="button" aria-label="關閉借書清單"
+          class="w-8 h-8 inline-flex items-center justify-center rounded-full border border-[var(--border)] text-[var(--foreground)] hover:bg-[var(--secondary)] cursor-pointer">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div id="wishlist-items" class="flex-1 overflow-y-auto p-4 sm:p-5 space-y-4"></div>
+
+      <div class="p-4 sm:p-5 border-t border-[var(--border)] bg-[var(--secondary)] space-y-2.5">
+        <div class="flex items-center gap-2">
+          <button id="copy-wishlist-btn" type="button"
+            class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 disabled:opacity-40 cursor-pointer">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+            </svg>
+            <span>一鍵複製借書清單</span>
+          </button>
+          <button id="clear-wishlist-btn" type="button"
+            class="px-3.5 py-2.5 rounded-xl text-xs font-semibold border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] hover:bg-[var(--secondary)] cursor-pointer">
+            清空
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Feedback Summary Slide-over Drawer -->
+  <div id="feedback-drawer" class="fixed inset-0 z-50 hidden justify-end bg-black/50 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="feedback-drawer-title">
+    <div class="w-full max-w-md h-full bg-[var(--card)] border-l border-[var(--border)] flex flex-col shadow-2xl">
+      <div class="p-4 sm:p-5 border-b border-[var(--border)] flex items-center justify-between gap-3">
+        <div>
+          <h2 id="feedback-drawer-title" class="text-lg font-bold text-[var(--foreground)]">書單回饋彙整</h2>
+          <p class="text-xs text-[var(--muted-foreground)] mt-0.5">已同步至 Google 試算表時直接回對話喊「勾好了」即可，也可手動複製內容</p>
+        </div>
+        <button id="close-feedback-btn" type="button" aria-label="關閉書單回饋"
+          class="w-8 h-8 shrink-0 inline-flex items-center justify-center rounded-full border border-[var(--border)] text-[var(--foreground)] hover:bg-[var(--secondary)] cursor-pointer">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div id="feedback-summary-bar" class="px-4 sm:px-5 py-2.5 border-b border-[var(--border)] bg-[var(--secondary)] text-xs font-medium text-[var(--foreground)] flex flex-wrap items-center gap-3">
+        <span>喜歡 0</span>
+        <span>已借過 0</span>
+        <span>不喜歡 0</span>
+      </div>
+
+      <div id="feedback-items" class="flex-1 overflow-y-auto p-4 sm:p-5 space-y-4"></div>
+
+      <div class="p-4 sm:p-5 border-t border-[var(--border)] bg-[var(--secondary)] space-y-3">
+        <div>
+          <label for="overall-note-input" class="block text-xs font-semibold text-[var(--foreground)] mb-1">整體調整方向（選填）</label>
+          <textarea id="overall-note-input" rows="2" placeholder="例如：多一點恐龍、少一點英文書、想要更長的故事..."
+            class="w-full px-3 py-2 text-xs rounded-lg bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] placeholder:text-[var(--muted-foreground)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)] resize-none"></textarea>
+        </div>
+        <button id="copy-feedback-btn" type="button"
+          class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 disabled:opacity-40 cursor-pointer">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+          </svg>
+          <span>一鍵複製回饋（貼回對話調整推薦）</span>
+        </button>
+        <button id="toggle-feedback-preview-btn" type="button" aria-expanded="false"
+          class="w-full px-3 py-1.5 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--card)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--secondary)] disabled:opacity-40 cursor-pointer">
+          檢視／手動複製回饋純文字
+        </button>
+        <div id="feedback-preview-wrap" class="hidden">
+          <textarea id="feedback-preview-text" readonly rows="5" aria-label="回饋純文字內容"
+            class="w-full px-3 py-2 text-xs font-mono rounded-lg bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)] resize-y"></textarea>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="sync-liked-wishlist-btn" type="button"
+            class="flex-1 px-3 py-2 rounded-xl text-xs font-semibold border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] hover:bg-[var(--secondary)] disabled:opacity-40 cursor-pointer">
+            將「未借過・喜歡」加入借書清單
+          </button>
+          <button id="clear-feedback-btn" type="button"
+            class="px-3.5 py-2 rounded-xl text-xs font-semibold border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] hover:bg-[var(--secondary)] disabled:opacity-40 cursor-pointer">
+            清空回饋
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notice -->
+  <div id="toast-msg" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[60] hidden px-4 py-2.5 rounded-full bg-[var(--foreground)] text-[var(--background)] text-xs font-semibold shadow-lg pointer-events-none"></div>
+
+  <script>
+    const STORAGE_KEY = "kids_books_wishlist_v1";
+    const FEEDBACK_KEY = "kids_books_feedback_v1";
+    const OVERALL_NOTE_KEY = "kids_books_overall_note_v1";
+    const SYNC_CONFIG_KEY = "kids_books_sync_config_v1";
+    const THEME_KEY = "kids_books_theme_v1";
+
+    let BOOKS = [];
+
+    const state = {
+      loaded: false,
+      category: "all",
+      lang: "all",
+      statusFilter: "all",
+      hideTriaged: false,
+      interiorOnly: false,
+      query: "",
+      wishlist: new Set(),
+      feedback: {},
+      overallNote: "",
+      syncConfig: { url: "", token: "" },
+      syncStatus: "idle", // idle | syncing | synced | error
+      lastSyncAt: "",
+      syncError: "",
+      activeBookId: null,
+      activeImgIdx: 0,
+      zoomed: false,
+      clearConfirmTimer: null,
+      clearConfirmArmed: false,
+    };
+
+    // Theme Initialization
+    function applyTheme(pref) {
+      const root = document.documentElement;
+      const lbl = document.getElementById("theme-toggle-label");
+      if (pref === "light" || pref === "dark") {
+        root.setAttribute("data-theme", pref);
+        if (lbl) lbl.textContent = pref === "dark" ? "淺色模式" : "深色模式";
+      } else {
+        root.removeAttribute("data-theme");
+        const isDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        if (lbl) lbl.textContent = isDark ? "淺色模式" : "深色模式";
+      }
+    }
+    try {
+      const savedTheme = localStorage.getItem(THEME_KEY);
+      applyTheme(savedTheme === "light" || savedTheme === "dark" ? savedTheme : null);
+    } catch (_) {
+      applyTheme(null);
+    }
+
+    // Load local caches
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+      if (Array.isArray(saved)) saved.forEach(id => state.wishlist.add(id));
+    } catch (_) {}
+
+    try {
+      const savedFb = JSON.parse(localStorage.getItem(FEEDBACK_KEY) || "{}");
+      if (savedFb && typeof savedFb === "object" && !Array.isArray(savedFb)) state.feedback = savedFb;
+    } catch (_) {}
+
+    try {
+      const savedOverall = localStorage.getItem(OVERALL_NOTE_KEY);
+      if (typeof savedOverall === "string") state.overallNote = savedOverall;
+    } catch (_) {}
+
+    try {
+      const savedSync = JSON.parse(localStorage.getItem(SYNC_CONFIG_KEY) || "{}");
+      if (savedSync && typeof savedSync.url === "string" && typeof savedSync.token === "string") {
+        state.syncConfig = { url: savedSync.url.trim(), token: savedSync.token.trim() };
+      }
+    } catch (_) {}
+
+    // Magic-link auto-setup from URL hash (#api=...&key=...)
+    let autoConfiguredFromHash = false;
+    try {
+      if (window.location.hash && window.location.hash.length > 1) {
+        const params = new URLSearchParams(window.location.hash.slice(1));
+        const apiUrl = (params.get("api") || "").trim();
+        const apiKey = (params.get("key") || "").trim();
+        if (apiUrl && apiKey) {
+          state.syncConfig = { url: apiUrl, token: apiKey };
+          localStorage.setItem(SYNC_CONFIG_KEY, JSON.stringify(state.syncConfig));
+          history.replaceState(null, "", window.location.pathname + window.location.search);
+          autoConfiguredFromHash = true;
+        }
+      }
+    } catch (_) {}
+
+    function saveWishlist() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify([...state.wishlist]));
+      } catch (_) {}
+    }
+
+    function saveFeedback() {
+      try {
+        localStorage.setItem(FEEDBACK_KEY, JSON.stringify(state.feedback));
+      } catch (_) {}
+    }
+
+    function saveOverallNote() {
+      try {
+        localStorage.setItem(OVERALL_NOTE_KEY, state.overallNote);
+      } catch (_) {}
+    }
+
+    function saveSyncConfig() {
+      try {
+        localStorage.setItem(SYNC_CONFIG_KEY, JSON.stringify(state.syncConfig));
+      } catch (_) {}
+    }
+
+    function isSyncConfigured() {
+      return Boolean(state.syncConfig.url && state.syncConfig.token);
+    }
+
+    function getBookFb(bookId) {
+      const raw = state.feedback[bookId];
+      if (!raw || typeof raw !== "object") return { sentiment: null, borrowed: false, note: "" };
+      return {
+        sentiment: raw.sentiment === "like" || raw.sentiment === "dislike" ? raw.sentiment : null,
+        borrowed: Boolean(raw.borrowed),
+        note: typeof raw.note === "string" ? raw.note : "",
+      };
+    }
+
+    function hasFeedback(fb) {
+      return Boolean(fb.sentiment || fb.borrowed || (fb.note && fb.note.trim()));
+    }
+
+    const els = {
+      themeToggleBtn: document.getElementById("theme-toggle-btn"),
+      loadingState: document.getElementById("loading-state"),
+      errorState: document.getElementById("error-state"),
+      errorStateMsg: document.getElementById("error-state-msg"),
+      retryLoadBtn: document.getElementById("retry-load-btn"),
+      grid: document.getElementById("books-grid"),
+      empty: document.getElementById("empty-state"),
+      statTotal: document.getElementById("stat-total"),
+      statInteriors: document.getElementById("stat-interiors"),
+      wishlistCount: document.getElementById("wishlist-count"),
+      feedbackCount: document.getElementById("feedback-count"),
+      visibleLabel: document.getElementById("visible-count-label"),
+      searchInput: document.getElementById("search-input"),
+      toggleInteriorOnly: document.getElementById("toggle-interior-only"),
+      toggleHideTriaged: document.getElementById("toggle-hide-triaged"),
+      resetFiltersBtn: document.getElementById("reset-filters-btn"),
+      openSyncBtn: document.getElementById("open-sync-btn"),
+      quickSyncBtn: document.getElementById("quick-sync-btn"),
+      syncDot: document.getElementById("sync-dot"),
+      syncBtnLabel: document.getElementById("sync-btn-label"),
+      syncModal: document.getElementById("sync-modal"),
+      closeSyncBtn: document.getElementById("close-sync-btn"),
+      syncStatusDetail: document.getElementById("sync-status-detail"),
+      syncUrlInput: document.getElementById("sync-url-input"),
+      syncTokenInput: document.getElementById("sync-token-input"),
+      syncSaveBtn: document.getElementById("sync-save-btn"),
+      syncPullBtn: document.getElementById("sync-pull-btn"),
+      syncPushBtn: document.getElementById("sync-push-btn"),
+      copyMagicLinkBtn: document.getElementById("copy-magic-link-btn"),
+      magicLinkWrap: document.getElementById("magic-link-wrap"),
+      magicLinkPreview: document.getElementById("magic-link-preview"),
+      syncDisconnectBtn: document.getElementById("sync-disconnect-btn"),
+      modal: document.getElementById("detail-modal"),
+      modalCloseBtn: document.getElementById("modal-close-btn"),
+      modalStage: document.getElementById("modal-stage"),
+      modalMainImg: document.getElementById("modal-main-img"),
+      modalPrevImg: document.getElementById("modal-prev-img"),
+      modalNextImg: document.getElementById("modal-next-img"),
+      modalImgCaption: document.getElementById("modal-img-caption"),
+      modalZoomBtn: document.getElementById("modal-zoom-btn"),
+      modalZoomLabel: document.getElementById("modal-zoom-label"),
+      modalThumbs: document.getElementById("modal-thumbs"),
+      modalCategory: document.getElementById("modal-category"),
+      modalLanguage: document.getElementById("modal-language"),
+      modalTitle: document.getElementById("modal-title"),
+      modalMeta: document.getElementById("modal-meta"),
+      modalWhy: document.getElementById("modal-why"),
+      modalSummary: document.getElementById("modal-summary"),
+      modalTags: document.getElementById("modal-tags"),
+      modalFbLike: document.getElementById("modal-fb-like"),
+      modalFbBorrowed: document.getElementById("modal-fb-borrowed"),
+      modalFbDislike: document.getElementById("modal-fb-dislike"),
+      modalNoteInput: document.getElementById("modal-note-input"),
+      modalPrevBook: document.getElementById("modal-prev-book"),
+      modalNextBook: document.getElementById("modal-next-book"),
+      modalWishlistBtn: document.getElementById("modal-wishlist-btn"),
+      drawer: document.getElementById("wishlist-drawer"),
+      openWishlistBtn: document.getElementById("open-wishlist-btn"),
+      closeWishlistBtn: document.getElementById("close-wishlist-btn"),
+      wishlistItems: document.getElementById("wishlist-items"),
+      copyWishlistBtn: document.getElementById("copy-wishlist-btn"),
+      clearWishlistBtn: document.getElementById("clear-wishlist-btn"),
+      feedbackDrawer: document.getElementById("feedback-drawer"),
+      openFeedbackBtn: document.getElementById("open-feedback-btn"),
+      closeFeedbackBtn: document.getElementById("close-feedback-btn"),
+      feedbackSummaryBar: document.getElementById("feedback-summary-bar"),
+      feedbackItems: document.getElementById("feedback-items"),
+      overallNoteInput: document.getElementById("overall-note-input"),
+      copyFeedbackBtn: document.getElementById("copy-feedback-btn"),
+      toggleFeedbackPreviewBtn: document.getElementById("toggle-feedback-preview-btn"),
+      feedbackPreviewWrap: document.getElementById("feedback-preview-wrap"),
+      feedbackPreviewText: document.getElementById("feedback-preview-text"),
+      syncLikedWishlistBtn: document.getElementById("sync-liked-wishlist-btn"),
+      clearFeedbackBtn: document.getElementById("clear-feedback-btn"),
+      toast: document.getElementById("toast-msg"),
+    };
+
+    let toastTimer = null;
+    function showToast(text) {
+      els.toast.textContent = text;
+      els.toast.classList.remove("hidden");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => els.toast.classList.add("hidden"), 2500);
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    // Cloud Sync Engine
+    let syncQueue = Promise.resolve();
+    let pendingWrites = 0;
+    let lastPullTimestamp = 0;
+    const noteTimers = new Map();
+    let overallNoteTimer = null;
+
+    function updateSyncUI() {
+      const configured = isSyncConfigured();
+      els.quickSyncBtn.classList.toggle("hidden", !configured);
+      els.syncPullBtn.disabled = !configured;
+      els.syncPushBtn.disabled = !configured;
+      els.copyMagicLinkBtn.disabled = !configured;
+      els.syncDisconnectBtn.disabled = !configured;
+
+      if (!configured) {
+        els.syncDot.className = "w-2.5 h-2.5 rounded-full bg-slate-400 shrink-0";
+        els.syncBtnLabel.textContent = "雲端同步：未設定";
+        els.syncStatusDetail.textContent = "目前狀態：尚未設定雲端同步（標記暫存於本機瀏覽器）";
+        return;
+      }
+
+      if (state.syncStatus === "syncing") {
+        els.syncDot.className = "w-2.5 h-2.5 rounded-full bg-amber-500 animate-pulse shrink-0";
+        els.syncBtnLabel.textContent = "同步中...";
+        els.syncStatusDetail.textContent = "目前狀態：正在與 Google 試算表連線同步...";
+      } else if (state.syncStatus === "error") {
+        els.syncDot.className = "w-2.5 h-2.5 rounded-full bg-rose-600 shrink-0";
+        els.syncBtnLabel.textContent = "同步失敗";
+        els.syncStatusDetail.textContent = `同步失敗：${state.syncError || "請確認網址與通關密碼"}`;
+      } else if (state.syncStatus === "synced") {
+        els.syncDot.className = "w-2.5 h-2.5 rounded-full bg-emerald-600 shrink-0";
+        els.syncBtnLabel.textContent = "已同步試算表";
+        els.syncStatusDetail.textContent = `已連線並同步 Google 試算表${state.lastSyncAt ? `（最後同步：${state.lastSyncAt}）` : ""}`;
+      } else {
+        els.syncDot.className = "w-2.5 h-2.5 rounded-full bg-emerald-600 shrink-0";
+        els.syncBtnLabel.textContent = "已設定同步";
+        els.syncStatusDetail.textContent = "已儲存連線設定，可點「從試算表拉取最新進度」確認連線。";
+      }
+    }
+
+    function applyCloudPayload(data) {
+      const nextFb = {};
+      if (data.feedback && typeof data.feedback === "object") {
+        Object.entries(data.feedback).forEach(([id, raw]) => {
+          if (!raw || typeof raw !== "object") return;
+          const fb = {
+            sentiment: raw.sentiment === "like" || raw.sentiment === "dislike" ? raw.sentiment : null,
+            borrowed: Boolean(raw.borrowed),
+            note: typeof raw.note === "string" ? raw.note : "",
+          };
+          if (hasFeedback(fb)) nextFb[id] = fb;
+        });
+      }
+      state.feedback = nextFb;
+      state.wishlist = new Set(Array.isArray(data.wishlist) ? data.wishlist.map(String) : []);
+      state.overallNote = typeof data.overallNote === "string" ? data.overallNote : "";
+
+      saveFeedback();
+      saveWishlist();
+      saveOverallNote();
+
+      if (state.loaded) renderGrid();
+      if (state.activeBookId) {
+        updateModalWishlistBtn();
+        renderModalFeedback();
+      }
+      if (!els.drawer.classList.contains("hidden")) renderDrawer();
+      if (!els.feedbackDrawer.classList.contains("hidden")) renderFeedbackDrawer();
+    }
+
+    async function pullFromCloud({ isInitialConnect = false, silent = false } = {}) {
+      if (!isSyncConfigured()) return false;
+      const { url, token } = state.syncConfig;
+      state.syncStatus = "syncing";
+      state.syncError = "";
+      updateSyncUI();
+
+      try {
+        const sep = url.includes("?") ? "&" : "?";
+        const res = await fetch(`${url}${sep}token=${encodeURIComponent(token)}`, {
+          method: "GET",
+          redirect: "follow",
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        if (!data || !data.ok) throw new Error((data && data.error) || "通關密碼錯誤或讀取失敗");
+
+        lastPullTimestamp = Date.now();
+        const cloudHasData =
+          Object.keys(data.feedback || {}).length > 0 ||
+          (Array.isArray(data.wishlist) && data.wishlist.length > 0) ||
+          Boolean(typeof data.overallNote === "string" && data.overallNote.trim());
+        const localHasData =
+          Object.keys(state.feedback).length > 0 ||
+          state.wishlist.size > 0 ||
+          Boolean(state.overallNote && state.overallNote.trim());
+
+        state.syncStatus = "synced";
+        state.lastSyncAt = data.updatedAt || new Date().toLocaleTimeString("zh-TW", { hour12: false });
+        state.syncError = "";
+
+        if (isInitialConnect && !cloudHasData && localHasData) {
+          updateSyncUI();
+          if (!silent) showToast("試算表目前為空，保留本機標記（可點推送上傳）");
+          return true;
+        }
+
+        applyCloudPayload(data);
+        updateSyncUI();
+        if (!silent) showToast("已從 Google 試算表同步最新進度");
+        return true;
+      } catch (err) {
+        state.syncStatus = "error";
+        state.syncError = err && err.message ? err.message : "無法連線至 Google 試算表";
+        updateSyncUI();
+        if (!silent) showToast(`同步失敗：${state.syncError}`);
+        return false;
+      }
+    }
+
+    async function postToCloud(payload) {
+      if (!isSyncConfigured()) return null;
+      const { url, token } = state.syncConfig;
+      const res = await fetch(url, {
+        method: "POST",
+        redirect: "follow",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({ token, ...payload }),
+      });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const data = await res.json();
+      if (!data || !data.ok) throw new Error((data && data.error) || "寫入失敗");
+      state.syncStatus = "synced";
+      state.lastSyncAt = data.updatedAt || new Date().toLocaleTimeString("zh-TW", { hour12: false });
+      state.syncError = "";
+      updateSyncUI();
+      return data;
+    }
+
+    function enqueueSyncTask(taskFn, { toastOnError = false } = {}) {
+      if (!isSyncConfigured()) return Promise.resolve(null);
+      pendingWrites++;
+      state.syncStatus = "syncing";
+      updateSyncUI();
+
+      syncQueue = syncQueue
+        .then(async () => {
+          try {
+            return await taskFn();
+          } catch (err) {
+            state.syncStatus = "error";
+            state.syncError = err && err.message ? err.message : "寫入失敗";
+            updateSyncUI();
+            if (toastOnError) showToast(`雲端同步失敗：${state.syncError}`);
+            return null;
+          } finally {
+            pendingWrites = Math.max(0, pendingWrites - 1);
+          }
+        });
+      return syncQueue;
+    }
+
+    function enqueueBookSync(bookId) {
+      if (!isSyncConfigured()) return;
+      enqueueSyncTask(async () => {
+        const fb = getBookFb(bookId);
+        await postToCloud({
+          action: "updateBook",
+          bookId,
+          sentiment: fb.sentiment || "",
+          borrowed: Boolean(fb.borrowed),
+          note: fb.note || "",
+          inWishlist: state.wishlist.has(bookId),
+        });
+      });
+    }
+
+    function scheduleBookNoteSync(bookId) {
+      if (!isSyncConfigured()) return;
+      if (noteTimers.has(bookId)) clearTimeout(noteTimers.get(bookId));
+      noteTimers.set(bookId, setTimeout(() => {
+        noteTimers.delete(bookId);
+        enqueueBookSync(bookId);
+      }, 600));
+    }
+
+    function scheduleOverallNoteSync() {
+      if (!isSyncConfigured()) return;
+      clearTimeout(overallNoteTimer);
+      overallNoteTimer = setTimeout(() => {
+        overallNoteTimer = null;
+        enqueueSyncTask(async () => {
+          await postToCloud({
+            action: "updateOverallNote",
+            overallNote: state.overallNote || "",
+          });
+        });
+      }, 700);
+    }
+
+    function enqueueSyncAll({ showSuccessToast = false } = {}) {
+      if (!isSyncConfigured()) return Promise.resolve(null);
+      noteTimers.forEach(t => clearTimeout(t));
+      noteTimers.clear();
+      clearTimeout(overallNoteTimer);
+      overallNoteTimer = null;
+
+      return enqueueSyncTask(async () => {
+        await postToCloud({
+          action: "syncAll",
+          feedback: state.feedback,
+          wishlist: [...state.wishlist],
+          overallNote: state.overallNote || "",
+        });
+        if (showSuccessToast) showToast("已將目前標記完整同步至 Google 試算表");
+      }, { toastOnError: showSuccessToast });
+    }
+
+    // Filtering & Rendering
+    function getFilteredBooks() {
+      const q = state.query.trim().toLowerCase();
+      return BOOKS.filter(b => {
+        if (state.category !== "all" && b.category !== state.category) return false;
+        if (state.lang === "zh" && !b.language.includes("中文")) return false;
+        if (state.lang === "en" && !b.language.includes("英文")) return false;
+        if (state.interiorOnly && (!b.interiors || b.interiors.length === 0)) return false;
+
+        const fb = getBookFb(b.id);
+        if (state.hideTriaged && (fb.borrowed || fb.sentiment === "dislike")) return false;
+        if (state.statusFilter === "unmarked" && hasFeedback(fb)) return false;
+        if (state.statusFilter === "like" && fb.sentiment !== "like") return false;
+        if (state.statusFilter === "borrowed" && !fb.borrowed) return false;
+        if (state.statusFilter === "dislike" && fb.sentiment !== "dislike") return false;
+
+        if (q) {
+          const hay = [b.title, b.author, b.publisher, b.whyRecommend, b.summary, fb.note || "", ...(b.tags || [])].join(" ").toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+    }
+
+    function updateCategoryCounts() {
+      const counts = { all: BOOKS.length, series: 0, vehicles: 0, music: 0, animals: 0, emotions: 0 };
+      const labels = {
+        all: "全部",
+        series: "同系列補齊",
+        vehicles: "車車與交通工具",
+        music: "音樂與有聲書",
+        animals: "動物與自然探索",
+        emotions: "情緒生活與幽默故事",
+      };
+      BOOKS.forEach(b => {
+        if (b.category in counts) counts[b.category]++;
+      });
+      document.querySelectorAll("[data-category-btn]").forEach(btn => {
+        const key = btn.dataset.categoryBtn;
+        if (key in counts) btn.textContent = `${labels[key]} ${counts[key]}`;
+      });
+    }
+
+    function updateToolbarStyles() {
+      document.querySelectorAll("[data-category-btn]").forEach(btn => {
+        const active = btn.dataset.categoryBtn === state.category;
+        btn.className = active
+          ? "shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold border border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)] transition-colors cursor-pointer"
+          : "shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] hover:bg-[var(--secondary)] transition-colors cursor-pointer";
+      });
+
+      document.querySelectorAll("[data-lang-btn]").forEach(btn => {
+        const active = btn.dataset.langBtn === state.lang;
+        btn.className = active
+          ? "px-2.5 py-1.5 rounded-md font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] transition-colors cursor-pointer"
+          : "px-2.5 py-1.5 rounded-md font-medium text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition-colors cursor-pointer";
+      });
+
+      document.querySelectorAll("[data-status-btn]").forEach(btn => {
+        const key = btn.dataset.statusBtn;
+        const active = key === state.statusFilter;
+        let activeCls = "border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)]";
+        if (key === "like") activeCls = "border-emerald-700 bg-emerald-700 text-white";
+        else if (key === "borrowed") activeCls = "border-amber-700 bg-amber-700 text-white";
+        else if (key === "dislike") activeCls = "border-rose-700 bg-rose-700 text-white";
+        btn.className = active
+          ? `shrink-0 px-3 py-1.5 rounded-lg font-semibold border transition-colors cursor-pointer ${activeCls}`
+          : "shrink-0 px-3 py-1.5 rounded-lg font-semibold border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] hover:bg-[var(--secondary)] transition-colors cursor-pointer";
+      });
+
+      els.toggleHideTriaged.setAttribute("aria-pressed", String(state.hideTriaged));
+      els.toggleHideTriaged.className = state.hideTriaged
+        ? "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)] transition-colors cursor-pointer"
+        : "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] hover:bg-[var(--secondary)] transition-colors cursor-pointer";
+
+      els.toggleInteriorOnly.setAttribute("aria-pressed", String(state.interiorOnly));
+      els.toggleInteriorOnly.className = state.interiorOnly
+        ? "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)] transition-colors cursor-pointer"
+        : "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] hover:bg-[var(--secondary)] transition-colors cursor-pointer";
+    }
+
+    function resetClearConfirm() {
+      clearTimeout(state.clearConfirmTimer);
+      state.clearConfirmArmed = false;
+      if (els.clearFeedbackBtn) els.clearFeedbackBtn.textContent = "清空回饋";
+    }
+
+    function getStatusMeta(fb) {
+      if (fb.borrowed && fb.sentiment === "like") {
+        return { label: "已借過・喜歡", badgeCls: "bg-emerald-700 text-white border-emerald-700", dimCover: true };
+      }
+      if (fb.borrowed && fb.sentiment === "dislike") {
+        return { label: "已借過・不喜歡", badgeCls: "bg-rose-700 text-white border-rose-700", dimCover: true };
+      }
+      if (fb.borrowed) {
+        return { label: "已借過", badgeCls: "bg-amber-700 text-white border-amber-700", dimCover: true };
+      }
+      if (fb.sentiment === "like") {
+        return { label: "喜歡", badgeCls: "bg-emerald-700 text-white border-emerald-700", dimCover: false };
+      }
+      if (fb.sentiment === "dislike") {
+        return { label: "不喜歡", badgeCls: "bg-rose-700 text-white border-rose-700", dimCover: true };
+      }
+      if (fb.note && fb.note.trim()) {
+        return { label: "已填備註", badgeCls: "bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]", dimCover: false };
+      }
+      return null;
+    }
+
+    function setBookFb(bookId, updater, opts = {}) {
+      const next = { ...getBookFb(bookId) };
+      updater(next);
+      if (hasFeedback(next)) {
+        state.feedback[bookId] = {
+          sentiment: next.sentiment || null,
+          borrowed: Boolean(next.borrowed),
+          note: next.note || "",
+        };
+      } else {
+        delete state.feedback[bookId];
+      }
+      saveFeedback();
+      renderGrid();
+      if (state.activeBookId === bookId) renderModalFeedback(opts);
+      if (!els.feedbackDrawer.classList.contains("hidden")) renderFeedbackDrawer();
+
+      if (opts.debounceNote) {
+        scheduleBookNoteSync(bookId);
+      } else if (!opts.skipCloudSync) {
+        if (noteTimers.has(bookId)) {
+          clearTimeout(noteTimers.get(bookId));
+          noteTimers.delete(bookId);
+        }
+        enqueueBookSync(bookId);
+      }
+    }
+
+    function applyFbAction(bookId, action) {
+      let msg = "";
+      setBookFb(bookId, fb => {
+        if (action === "like") {
+          fb.sentiment = fb.sentiment === "like" ? null : "like";
+          msg = fb.sentiment === "like" ? "已標記為「喜歡」" : "已取消「喜歡」";
+        } else if (action === "dislike") {
+          fb.sentiment = fb.sentiment === "dislike" ? null : "dislike";
+          msg = fb.sentiment === "dislike" ? "已標記為「不喜歡」" : "已取消「不喜歡」";
+        } else if (action === "borrowed") {
+          fb.borrowed = !fb.borrowed;
+          msg = fb.borrowed ? "已標記為「已借過」" : "已取消「已借過」";
+        }
+      });
+      if (msg) showToast(msg);
+    }
+
+    function computeFbCounts() {
+      let like = 0, borrowed = 0, dislike = 0, unmarked = 0, marked = 0;
+      BOOKS.forEach(b => {
+        const fb = getBookFb(b.id);
+        if (fb.sentiment === "like") like++;
+        if (fb.sentiment === "dislike") dislike++;
+        if (fb.borrowed) borrowed++;
+        if (hasFeedback(fb)) marked++;
+        else unmarked++;
+      });
+      return { like, borrowed, dislike, unmarked, marked };
+    }
+
+    function renderStats() {
+      const counts = computeFbCounts();
+      els.statTotal.textContent = String(BOOKS.length);
+      els.statInteriors.textContent = String(BOOKS.filter(b => b.interiors && b.interiors.length > 0).length);
+      els.wishlistCount.textContent = String(state.wishlist.size);
+      els.feedbackCount.textContent = String(counts.marked);
+
+      document.querySelectorAll("[data-status-count]").forEach(el => {
+        const key = el.dataset.statusCount;
+        if (key in counts) el.textContent = String(counts[key]);
+      });
+    }
+
+    function getFbGroupKey(fb) {
+      if (fb.borrowed && fb.sentiment === "like") return "borrowed_like";
+      if (fb.borrowed && fb.sentiment === "dislike") return "borrowed_dislike";
+      if (fb.borrowed) return "borrowed_only";
+      if (fb.sentiment === "like") return "like_only";
+      if (fb.sentiment === "dislike") return "dislike_only";
+      return "note_only";
+    }
+
+    const FB_GROUPS = [
+      { key: "borrowed_like", heading: "已借過・喜歡（請換新書並多推同類）" },
+      { key: "borrowed_only", heading: "已借過（請幫我換成其他沒借過的書）" },
+      { key: "borrowed_dislike", heading: "已借過・不喜歡（請換掉且避開這類）" },
+      { key: "like_only", heading: "喜歡（保留並多推同類）" },
+      { key: "dislike_only", heading: "不喜歡（請移出並避開這類）" },
+      { key: "note_only", heading: "備註調整建議" },
+    ];
+
+    function buildFeedbackText() {
+      const markedBooks = BOOKS.map(b => ({ book: b, fb: getBookFb(b.id) })).filter(x => hasFeedback(x.fb));
+      const lines = [`【推薦書單回饋・已標記 ${markedBooks.length} / ${BOOKS.length} 本】`, ""];
+
+      FB_GROUPS.forEach(g => {
+        const items = markedBooks.filter(x => getFbGroupKey(x.fb) === g.key);
+        if (!items.length) return;
+        lines.push(`■ ${g.heading}（${items.length} 本）`);
+        items.forEach(({ book, fb }) => {
+          const noteSuffix = fb.note && fb.note.trim() ? ` —— 備註：${fb.note.trim()}` : "";
+          lines.push(`- [${book.id}] 《${book.title}》（${book.categoryLabel} / ${book.author}）${noteSuffix}`);
+        });
+        lines.push("");
+      });
+
+      const overall = state.overallNote.trim();
+      if (overall) {
+        lines.push(`■ 整體調整方向`);
+        lines.push(overall);
+        lines.push("");
+      }
+
+      if (markedBooks.length === 0 && !overall) {
+        lines.push("尚未標記任何書籍。");
+      }
+      return lines.join("\n").trim();
+    }
+
+    function renderFeedbackDrawer(opts = {}) {
+      const counts = computeFbCounts();
+      const markedBooks = BOOKS.map(b => ({ book: b, fb: getBookFb(b.id) })).filter(x => hasFeedback(x.fb));
+      const hasOverall = Boolean(state.overallNote && state.overallNote.trim());
+      const hasLikedUnborrowed = markedBooks.some(({ fb }) => fb.sentiment === "like" && !fb.borrowed);
+
+      els.feedbackSummaryBar.innerHTML = `
+        <span class="px-2 py-0.5 rounded bg-emerald-700 text-white">喜歡 ${counts.like}</span>
+        <span class="px-2 py-0.5 rounded bg-amber-700 text-white">已借過 ${counts.borrowed}</span>
+        <span class="px-2 py-0.5 rounded bg-rose-700 text-white">不喜歡 ${counts.dislike}</span>
+        <span class="text-[var(--muted-foreground)] ml-auto">未標記 ${counts.unmarked} 本</span>
+      `;
+
+      const isFeedbackEmpty = markedBooks.length === 0 && !hasOverall;
+      els.copyFeedbackBtn.disabled = isFeedbackEmpty;
+      els.toggleFeedbackPreviewBtn.disabled = isFeedbackEmpty;
+      els.clearFeedbackBtn.disabled = isFeedbackEmpty;
+      els.syncLikedWishlistBtn.disabled = !hasLikedUnborrowed;
+      els.feedbackPreviewText.value = buildFeedbackText();
+      if (isFeedbackEmpty) {
+        els.feedbackPreviewWrap.classList.add("hidden");
+        els.toggleFeedbackPreviewBtn.setAttribute("aria-expanded", "false");
+      }
+      if (!opts.skipOverallSync) {
+        els.overallNoteInput.value = state.overallNote || "";
+      }
+
+      if (markedBooks.length === 0) {
+        els.feedbackItems.innerHTML = `
+          <div class="py-12 text-center rounded-xl border border-dashed border-[var(--border)] p-4">
+            <p class="text-sm font-semibold text-[var(--foreground)]">還沒有標記任何回饋</p>
+            <p class="text-xs text-[var(--muted-foreground)] mt-1 leading-relaxed">
+              直接在書卡上點選「喜歡」、「已借過」或「不喜歡」，若已設定試算表同步會自動保存，也可複製後貼回對話換一批新書單。
+            </p>
+          </div>
+        `;
+        return;
+      }
+
+      let html = "";
+      FB_GROUPS.forEach(g => {
+        const items = markedBooks.filter(x => getFbGroupKey(x.fb) === g.key);
+        if (!items.length) return;
+        html += `<div>
+          <h3 class="text-xs font-bold text-[var(--muted-foreground)] mb-2">${escapeHtml(g.heading)}（${items.length}）</h3>
+          <div class="space-y-2">`;
+        items.forEach(({ book, fb }) => {
+          const meta = getStatusMeta(fb);
+          const noteHtml = fb.note && fb.note.trim()
+            ? `<div class="text-xs text-[var(--foreground)] mt-0.5 truncate">備註：${escapeHtml(fb.note.trim())}</div>`
+            : "";
+          html += `
+            <div class="flex items-center gap-3 p-2.5 rounded-xl bg-[var(--secondary)] border border-[var(--border)]">
+              <img src="${escapeHtml(book.cover)}" alt="${escapeHtml(book.title)}" loading="lazy" class="w-11 h-14 object-contain rounded-sm bg-[var(--card)] shrink-0" />
+              <div class="min-w-0 flex-1">
+                <div class="flex items-center gap-1.5">
+                  <span class="text-sm font-semibold text-[var(--foreground)] truncate">${escapeHtml(book.title)}</span>
+                  ${meta ? `<span class="shrink-0 px-1.5 py-0.5 rounded text-xs font-medium border ${meta.badgeCls}">${escapeHtml(meta.label)}</span>` : ""}
+                </div>
+                <div class="text-xs text-[var(--muted-foreground)] truncate">${escapeHtml(book.id)} ・ ${escapeHtml(book.categoryLabel)}</div>
+                ${noteHtml}
+              </div>
+              <button type="button" data-clear-fb-item="${escapeHtml(book.id)}" aria-label="清除 ${escapeHtml(book.title)} 回饋"
+                class="px-2 py-1 rounded-md text-xs text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--card)] cursor-pointer shrink-0">
+                清除
+              </button>
+            </div>`;
+        });
+        html += `</div></div>`;
+      });
+      els.feedbackItems.innerHTML = html;
+    }
+
+    async function copyTextSafe(text, okMsg, failMsg) {
+      let copied = false;
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(text);
+          copied = true;
+        }
+      } catch (_) {}
+
+      if (!copied) {
+        try {
+          const ta = document.createElement("textarea");
+          ta.value = text;
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          copied = document.execCommand("copy");
+          document.body.removeChild(ta);
+        } catch (_) {}
+      }
+      showToast(copied ? okMsg : failMsg);
+      return copied;
+    }
+
+    async function copyFeedback() {
+      const text = buildFeedbackText();
+      els.feedbackPreviewText.value = text;
+      const ok = await copyTextSafe(text, "已複製回饋！直接貼回對話即可調整推薦", "無法自動複製，請從下方文字框手動全選複製");
+      if (!ok) {
+        els.feedbackPreviewWrap.classList.remove("hidden");
+        els.toggleFeedbackPreviewBtn.setAttribute("aria-expanded", "true");
+        els.feedbackPreviewText.focus();
+        els.feedbackPreviewText.select();
+      }
+    }
+
+    function syncLikedToWishlist() {
+      const candidates = BOOKS.filter(b => {
+        const fb = getBookFb(b.id);
+        return fb.sentiment === "like" && !fb.borrowed;
+      });
+      if (!candidates.length) {
+        showToast("目前沒有「未借過・喜歡」的書");
+        return;
+      }
+      let added = 0;
+      candidates.forEach(b => {
+        if (!state.wishlist.has(b.id)) {
+          state.wishlist.add(b.id);
+          added++;
+        }
+      });
+      saveWishlist();
+      renderGrid();
+      if (!els.drawer.classList.contains("hidden")) renderDrawer();
+      if (added > 0) enqueueSyncAll();
+      showToast(added > 0 ? `已將 ${added} 本喜歡且未借過的繪本加入借書清單` : "「未借過・喜歡」的繪本皆已在借書清單中");
+    }
+
+    function renderGrid() {
+      updateToolbarStyles();
+      renderStats();
+      if (!state.loaded) return;
+
+      const filtered = getFilteredBooks();
+      els.visibleLabel.textContent = `顯示 ${filtered.length} 本`;
+
+      if (filtered.length === 0) {
+        els.grid.innerHTML = "";
+        els.empty.classList.remove("hidden");
+        return;
+      }
+      els.empty.classList.add("hidden");
+
+      els.grid.innerHTML = filtered.map(b => {
+        const inList = state.wishlist.has(b.id);
+        const intCount = (b.interiors || []).length;
+        const fb = getBookFb(b.id);
+        const statusMeta = getStatusMeta(fb);
+        const fbBtnBase = "px-2 py-1.5 rounded-lg text-xs font-semibold border transition-colors cursor-pointer text-center ";
+        const fbBtnIdle = "bg-[var(--card)] text-[var(--muted-foreground)] border-[var(--border)] hover:text-[var(--foreground)] hover:bg-[var(--secondary)]";
+        return `
+          <article data-book-id="${escapeHtml(b.id)}"
+            class="group flex flex-col rounded-xl bg-[var(--card)] border border-[var(--card-border)] overflow-hidden hover:border-[var(--primary)] transition-colors cursor-pointer">
+            <div class="relative aspect-[4/3] bg-[var(--secondary)] p-4 flex items-center justify-center overflow-hidden">
+              <img src="${escapeHtml(b.cover)}" alt="${escapeHtml(b.title)} 封面" loading="lazy"
+                class="max-h-full max-w-full object-contain rounded-sm book-shadow transition-transform duration-200 group-hover:scale-[1.03] ${statusMeta && statusMeta.dimCover ? "opacity-60" : ""}" />
+              ${statusMeta
+                ? `<span class="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-md text-xs font-semibold shadow-sm border ${statusMeta.badgeCls}">${escapeHtml(statusMeta.label)}</span>`
+                : ""}
+              ${intCount > 0
+                ? `<span class="absolute top-2.5 right-2.5 px-2 py-0.5 rounded-md text-xs font-medium bg-[var(--card)] shadow-sm text-[var(--foreground)] border border-[var(--border)]">含 ${intCount} 張內頁</span>`
+                : `<span class="absolute top-2.5 right-2.5 px-2 py-0.5 rounded-md text-xs font-medium bg-[var(--card)] shadow-sm text-[var(--muted-foreground)] border border-[var(--border)]">封面</span>`}
+            </div>
+            <div class="p-4 flex flex-col flex-1 gap-2">
+              <div class="flex items-center justify-between gap-2 text-xs">
+                <span class="font-medium text-[var(--muted-foreground)] truncate">${escapeHtml(b.categoryLabel)}</span>
+                <span class="shrink-0 px-2 py-0.5 rounded bg-[var(--secondary)] text-[var(--foreground)]">${escapeHtml(b.language)}</span>
+              </div>
+              <h3 class="text-base font-bold text-[var(--foreground)] leading-snug">${escapeHtml(b.title)}</h3>
+              <p class="text-xs text-[var(--muted-foreground)]">${escapeHtml(b.author)} ・ ${escapeHtml(b.publisher)}</p>
+              <div class="rounded-lg bg-[var(--secondary)] px-2.5 py-2 text-xs text-[var(--foreground)] leading-relaxed">
+                <span class="font-semibold">推薦原因：</span>${escapeHtml(b.whyRecommend)}
+              </div>
+              <p class="text-xs text-[var(--muted-foreground)] leading-relaxed line-clamp-2">${escapeHtml(b.summary)}</p>
+
+              <div class="grid grid-cols-3 gap-1.5 pt-1">
+                <button type="button" data-fb-action="like" data-fb-id="${escapeHtml(b.id)}" aria-pressed="${fb.sentiment === "like"}"
+                  class="${fbBtnBase}${fb.sentiment === "like" ? "bg-emerald-700 text-white border-emerald-700" : fbBtnIdle}">
+                  喜歡
+                </button>
+                <button type="button" data-fb-action="borrowed" data-fb-id="${escapeHtml(b.id)}" aria-pressed="${fb.borrowed}"
+                  class="${fbBtnBase}${fb.borrowed ? "bg-amber-700 text-white border-amber-700" : fbBtnIdle}">
+                  已借過
+                </button>
+                <button type="button" data-fb-action="dislike" data-fb-id="${escapeHtml(b.id)}" aria-pressed="${fb.sentiment === "dislike"}"
+                  class="${fbBtnBase}${fb.sentiment === "dislike" ? "bg-rose-700 text-white border-rose-700" : fbBtnIdle}">
+                  不喜歡
+                </button>
+              </div>
+              ${fb.note && fb.note.trim()
+                ? `<p class="text-xs text-[var(--muted-foreground)] truncate">備註：${escapeHtml(fb.note.trim())}</p>`
+                : ""}
+
+              <div class="mt-auto pt-2.5 border-t border-[var(--border)] flex items-center justify-between gap-2">
+                <span class="text-xs font-semibold text-[var(--link)]">查看封面與內頁 →</span>
+                <button type="button" data-wishlist-btn="${escapeHtml(b.id)}"
+                  class="px-2.5 py-1.5 rounded-lg text-xs font-semibold border transition-colors cursor-pointer ${
+                    inList
+                      ? "bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]"
+                      : "bg-[var(--card)] text-[var(--foreground)] border-[var(--border)] hover:bg-[var(--secondary)]"
+                  }">
+                  ${inList ? "已加入清單" : "+ 借書清單"}
+                </button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function getBookImages(book) {
+      const imgs = [{ src: book.cover, label: "實體封面" }];
+      (book.interiors || []).forEach((src, i) => {
+        imgs.push({ src, label: `內頁實拍 ${i + 1}` });
+      });
+      return imgs;
+    }
+
+    function renderModalImage() {
+      const book = BOOKS.find(b => b.id === state.activeBookId);
+      if (!book) return;
+      const imgs = getBookImages(book);
+      if (state.activeImgIdx >= imgs.length) state.activeImgIdx = 0;
+      const cur = imgs[state.activeImgIdx];
+
+      els.modalMainImg.src = cur.src;
+      els.modalMainImg.alt = `${book.title} — ${cur.label}`;
+      els.modalImgCaption.textContent = `${cur.label}（${state.activeImgIdx + 1} / ${imgs.length}）`;
+      els.modalPrevImg.disabled = imgs.length <= 1;
+      els.modalNextImg.disabled = imgs.length <= 1;
+
+      if (state.zoomed) {
+        els.modalStage.classList.remove("items-center", "justify-center");
+        els.modalStage.classList.add("items-start", "justify-start");
+        els.modalMainImg.className = "w-[150%] max-w-none h-auto rounded book-shadow cursor-zoom-out";
+        els.modalZoomLabel.textContent = "還原大小";
+      } else {
+        els.modalStage.classList.remove("items-start", "justify-start");
+        els.modalStage.classList.add("items-center", "justify-center");
+        els.modalMainImg.className = "max-h-[52vh] w-auto max-w-full object-contain rounded book-shadow cursor-zoom-in";
+        els.modalZoomLabel.textContent = "放大檢視內頁";
+      }
+
+      els.modalThumbs.innerHTML = imgs.map((im, idx) => {
+        const active = idx === state.activeImgIdx;
+        return `
+          <button type="button" data-modal-thumb="${idx}"
+            class="shrink-0 flex flex-col items-center gap-1 p-1 rounded-lg border transition-colors cursor-pointer ${
+              active ? "border-[var(--primary)] bg-[var(--card)]" : "border-[var(--border)] bg-[var(--secondary)] hover:bg-[var(--card)]"
+            }">
+            <img src="${escapeHtml(im.src)}" alt="${escapeHtml(im.label)}" class="w-16 h-14 object-contain rounded-sm" />
+            <span class="text-xs font-medium ${active ? "text-[var(--foreground)]" : "text-[var(--muted-foreground)]"}">${escapeHtml(im.label)}</span>
+          </button>
+        `;
+      }).join("");
+    }
+
+    function openModal(bookId) {
+      const book = BOOKS.find(b => b.id === bookId);
+      if (!book) return;
+      state.activeBookId = bookId;
+      state.activeImgIdx = 0;
+      state.zoomed = false;
+
+      els.modalCategory.textContent = book.categoryLabel;
+      els.modalLanguage.textContent = book.language;
+      els.modalTitle.textContent = book.title;
+      els.modalMeta.textContent = `${book.author} ・ ${book.publisher}`;
+      els.modalWhy.textContent = book.whyRecommend;
+      els.modalSummary.textContent = book.summary;
+      els.modalTags.innerHTML = (book.tags || [])
+        .map(t => `<span class="px-2.5 py-1 rounded-md text-xs bg-[var(--secondary)] text-[var(--foreground)] border border-[var(--border)]"># ${escapeHtml(t)}</span>`)
+        .join("");
+
+      updateModalWishlistBtn();
+      renderModalFeedback();
+      renderModalImage();
+
+      els.modal.classList.remove("hidden");
+      els.modal.classList.add("flex");
+      document.body.style.overflow = "hidden";
+    }
+
+    function renderModalFeedback(opts = {}) {
+      if (!state.activeBookId) return;
+      const fb = getBookFb(state.activeBookId);
+      const baseCls = "inline-flex items-center justify-center gap-1 px-2.5 py-2 rounded-lg text-xs font-semibold border transition-colors cursor-pointer ";
+      const inactiveCls = "bg-[var(--card)] text-[var(--foreground)] border-[var(--border)] hover:bg-[var(--secondary)]";
+      els.modalFbLike.className = baseCls + (fb.sentiment === "like" ? "bg-emerald-700 text-white border-emerald-700" : inactiveCls);
+      els.modalFbBorrowed.className = baseCls + (fb.borrowed ? "bg-amber-700 text-white border-amber-700" : inactiveCls);
+      els.modalFbDislike.className = baseCls + (fb.sentiment === "dislike" ? "bg-rose-700 text-white border-rose-700" : inactiveCls);
+      els.modalFbLike.setAttribute("aria-pressed", String(fb.sentiment === "like"));
+      els.modalFbBorrowed.setAttribute("aria-pressed", String(fb.borrowed));
+      els.modalFbDislike.setAttribute("aria-pressed", String(fb.sentiment === "dislike"));
+      if (!opts.skipModalInput) {
+        els.modalNoteInput.value = fb.note || "";
+      }
+    }
+
+    function updateModalWishlistBtn() {
+      const inList = state.wishlist.has(state.activeBookId);
+      els.modalWishlistBtn.textContent = inList ? "已在借書清單（點擊移除）" : "+ 加入借書清單";
+    }
+
+    function closeModal() {
+      state.activeBookId = null;
+      els.modal.classList.add("hidden");
+      els.modal.classList.remove("flex");
+      document.body.style.overflow = "";
+    }
+
+    function toggleWishlist(bookId) {
+      if (state.wishlist.has(bookId)) {
+        state.wishlist.delete(bookId);
+        showToast("已從借書清單移除");
+      } else {
+        state.wishlist.add(bookId);
+        showToast("已加入借書清單");
+      }
+      saveWishlist();
+      renderGrid();
+      if (state.activeBookId === bookId) updateModalWishlistBtn();
+      if (!els.drawer.classList.contains("hidden")) renderDrawer();
+      enqueueBookSync(bookId);
+    }
+
+    function renderDrawer() {
+      const selected = BOOKS.filter(b => state.wishlist.has(b.id));
+      els.copyWishlistBtn.disabled = selected.length === 0;
+      els.clearWishlistBtn.disabled = selected.length === 0;
+
+      if (selected.length === 0) {
+        els.wishlistItems.innerHTML = `
+          <div class="py-14 text-center rounded-xl border border-dashed border-[var(--border)] p-4">
+            <p class="text-sm font-semibold text-[var(--foreground)]">借書清單目前是空的</p>
+            <p class="text-xs text-[var(--muted-foreground)] mt-1">點擊卡片上的「+ 借書清單」即可收集想預約的書。</p>
+          </div>
+        `;
+        return;
+      }
+
+      const groups = new Map();
+      selected.forEach(b => {
+        if (!groups.has(b.categoryLabel)) groups.set(b.categoryLabel, []);
+        groups.get(b.categoryLabel).push(b);
+      });
+
+      let html = "";
+      groups.forEach((items, catLabel) => {
+        html += `<div>
+          <h3 class="text-xs font-bold text-[var(--muted-foreground)] mb-2">${escapeHtml(catLabel)}（${items.length}）</h3>
+          <div class="space-y-2">`;
+        items.forEach(b => {
+          html += `
+            <div class="flex items-center gap-3 p-2.5 rounded-xl bg-[var(--secondary)] border border-[var(--border)]">
+              <img src="${escapeHtml(b.cover)}" alt="${escapeHtml(b.title)}" loading="lazy" class="w-11 h-14 object-contain rounded-sm bg-[var(--card)] shrink-0" />
+              <div class="min-w-0 flex-1">
+                <div class="text-sm font-semibold text-[var(--foreground)] truncate">${escapeHtml(b.title)}</div>
+                <div class="text-xs text-[var(--muted-foreground)] truncate">${escapeHtml(b.author)} ・ ${escapeHtml(b.publisher)}</div>
+              </div>
+              <button type="button" data-remove-wishlist="${escapeHtml(b.id)}" aria-label="移除 ${escapeHtml(b.title)}"
+                class="px-2 py-1 rounded-md text-xs text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--card)] cursor-pointer">
+                移除
+              </button>
+            </div>`;
+        });
+        html += `</div></div>`;
+      });
+      els.wishlistItems.innerHTML = html;
+    }
+
+    async function copyWishlist() {
+      const selected = BOOKS.filter(b => state.wishlist.has(b.id));
+      if (selected.length === 0) return;
+
+      const lines = [`【圖書館借書清單・共 ${selected.length} 本】`, ""];
+      const groups = new Map();
+      selected.forEach(b => {
+        if (!groups.has(b.categoryLabel)) groups.set(b.categoryLabel, []);
+        groups.get(b.categoryLabel).push(b);
+      });
+      groups.forEach((items, catLabel) => {
+        lines.push(`■ ${catLabel}`);
+        items.forEach(b => lines.push(`- 《${b.title}》（${b.author} / ${b.publisher}）`));
+        lines.push("");
+      });
+      const text = lines.join("\n").trim();
+      await copyTextSafe(text, `已複製 ${selected.length} 本借書清單`, "無法自動複製，請手動選取清單");
+    }
+
+    // Sync Modal Handlers
+    function openSyncModal() {
+      els.syncUrlInput.value = state.syncConfig.url || "";
+      els.syncTokenInput.value = state.syncConfig.token || "";
+      els.magicLinkWrap.classList.add("hidden");
+      updateSyncUI();
+      els.syncModal.classList.remove("hidden");
+      els.syncModal.classList.add("flex");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeSyncModal() {
+      els.syncModal.classList.add("hidden");
+      els.syncModal.classList.remove("flex");
+      document.body.style.overflow = "";
+    }
+
+    els.openSyncBtn.addEventListener("click", openSyncModal);
+    els.closeSyncBtn.addEventListener("click", closeSyncModal);
+    els.syncModal.addEventListener("click", e => {
+      if (e.target === els.syncModal) closeSyncModal();
+    });
+
+    els.quickSyncBtn.addEventListener("click", () => {
+      pullFromCloud({ isInitialConnect: false, silent: false });
+    });
+
+    els.syncSaveBtn.addEventListener("click", async () => {
+      const url = els.syncUrlInput.value.trim();
+      const token = els.syncTokenInput.value.trim();
+      if (!/^https?:\/\/.+/i.test(url)) {
+        showToast("請貼上有效的 Google Apps Script 網址（https://...）");
+        return;
+      }
+      if (!token) {
+        showToast("請輸入夫妻通關密碼");
+        return;
+      }
+      state.syncConfig = { url, token };
+      saveSyncConfig();
+      await pullFromCloud({ isInitialConnect: true, silent: false });
+    });
+
+    els.syncPullBtn.addEventListener("click", () => {
+      pullFromCloud({ isInitialConnect: false, silent: false });
+    });
+
+    els.syncPushBtn.addEventListener("click", () => {
+      enqueueSyncAll({ showSuccessToast: true });
+    });
+
+    els.copyMagicLinkBtn.addEventListener("click", async () => {
+      const url = state.syncConfig.url || els.syncUrlInput.value.trim();
+      const token = state.syncConfig.token || els.syncTokenInput.value.trim();
+      if (!url || !token) {
+        showToast("請先完成同步設定");
+        return;
+      }
+      const base = `${window.location.origin}${window.location.pathname}`;
+      const magicUrl = `${base}#api=${encodeURIComponent(url)}&key=${encodeURIComponent(token)}`;
+      els.magicLinkPreview.value = magicUrl;
+      const ok = await copyTextSafe(magicUrl, "已複製太太專屬免設定連結！直接貼到 LINE 給她即可", "無法自動複製，請從下方欄位全選複製連結");
+      els.magicLinkWrap.classList.remove("hidden");
+      if (!ok) {
+        els.magicLinkPreview.focus();
+        els.magicLinkPreview.select();
+      }
+    });
+
+    els.syncDisconnectBtn.addEventListener("click", () => {
+      state.syncConfig = { url: "", token: "" };
+      state.syncStatus = "idle";
+      state.lastSyncAt = "";
+      state.syncError = "";
+      saveSyncConfig();
+      els.syncUrlInput.value = "";
+      els.syncTokenInput.value = "";
+      els.magicLinkWrap.classList.add("hidden");
+      updateSyncUI();
+      showToast("已中斷雲端連線（本機標記仍保留）");
+    });
+
+    // Theme Toggle
+    els.themeToggleBtn.addEventListener("click", () => {
+      const current = document.documentElement.getAttribute("data-theme");
+      const sysDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+      const currentlyDark = current ? current === "dark" : sysDark;
+      const next = currentlyDark ? "light" : "dark";
+      try {
+        localStorage.setItem(THEME_KEY, next);
+      } catch (_) {}
+      applyTheme(next);
+    });
+
+    // Event Bindings
+    document.querySelectorAll("[data-category-btn]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.category = btn.dataset.categoryBtn;
+        renderGrid();
+      });
+    });
+
+    document.querySelectorAll("[data-lang-btn]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.lang = btn.dataset.langBtn;
+        renderGrid();
+      });
+    });
+
+    document.querySelectorAll("[data-status-btn]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.statusFilter = btn.dataset.statusBtn;
+        if (state.statusFilter === "borrowed" || state.statusFilter === "dislike") {
+          state.hideTriaged = false;
+        }
+        renderGrid();
+      });
+    });
+
+    els.toggleHideTriaged.addEventListener("click", () => {
+      state.hideTriaged = !state.hideTriaged;
+      if (state.hideTriaged && (state.statusFilter === "borrowed" || state.statusFilter === "dislike")) {
+        state.statusFilter = "all";
+      }
+      renderGrid();
+    });
+
+    els.searchInput.addEventListener("input", e => {
+      state.query = e.target.value;
+      renderGrid();
+    });
+
+    els.toggleInteriorOnly.addEventListener("click", () => {
+      state.interiorOnly = !state.interiorOnly;
+      renderGrid();
+    });
+
+    els.resetFiltersBtn.addEventListener("click", () => {
+      state.category = "all";
+      state.lang = "all";
+      state.statusFilter = "all";
+      state.hideTriaged = false;
+      state.interiorOnly = false;
+      state.query = "";
+      els.searchInput.value = "";
+      renderGrid();
+    });
+
+    els.grid.addEventListener("click", e => {
+      const fbBtn = e.target.closest("[data-fb-action]");
+      if (fbBtn) {
+        e.stopPropagation();
+        applyFbAction(fbBtn.dataset.fbId, fbBtn.dataset.fbAction);
+        return;
+      }
+      const wishBtn = e.target.closest("[data-wishlist-btn]");
+      if (wishBtn) {
+        e.stopPropagation();
+        toggleWishlist(wishBtn.dataset.wishlistBtn);
+        return;
+      }
+      const card = e.target.closest("[data-book-id]");
+      if (card) openModal(card.dataset.bookId);
+    });
+
+    els.modalFbLike.addEventListener("click", () => {
+      if (state.activeBookId) applyFbAction(state.activeBookId, "like");
+    });
+
+    els.modalFbBorrowed.addEventListener("click", () => {
+      if (state.activeBookId) applyFbAction(state.activeBookId, "borrowed");
+    });
+
+    els.modalFbDislike.addEventListener("click", () => {
+      if (state.activeBookId) applyFbAction(state.activeBookId, "dislike");
+    });
+
+    els.modalNoteInput.addEventListener("input", e => {
+      if (!state.activeBookId) return;
+      const targetBookId = state.activeBookId;
+      setBookFb(targetBookId, fb => {
+        fb.note = e.target.value;
+      }, { skipModalInput: true, debounceNote: true });
+    });
+
+    els.modalThumbs.addEventListener("click", e => {
+      const btn = e.target.closest("[data-modal-thumb]");
+      if (!btn) return;
+      state.activeImgIdx = Number(btn.dataset.modalThumb);
+      state.zoomed = false;
+      renderModalImage();
+    });
+
+    els.modalPrevImg.addEventListener("click", () => {
+      const book = BOOKS.find(b => b.id === state.activeBookId);
+      if (!book) return;
+      const imgs = getBookImages(book);
+      state.activeImgIdx = (state.activeImgIdx - 1 + imgs.length) % imgs.length;
+      state.zoomed = false;
+      renderModalImage();
+    });
+
+    els.modalNextImg.addEventListener("click", () => {
+      const book = BOOKS.find(b => b.id === state.activeBookId);
+      if (!book) return;
+      const imgs = getBookImages(book);
+      state.activeImgIdx = (state.activeImgIdx + 1) % imgs.length;
+      state.zoomed = false;
+      renderModalImage();
+    });
+
+    els.modalZoomBtn.addEventListener("click", () => {
+      state.zoomed = !state.zoomed;
+      renderModalImage();
+    });
+
+    els.modalMainImg.addEventListener("click", () => {
+      state.zoomed = !state.zoomed;
+      renderModalImage();
+    });
+
+    els.modalPrevBook.addEventListener("click", () => {
+      const list = getFilteredBooks();
+      if (!list.length) return;
+      const idx = list.findIndex(b => b.id === state.activeBookId);
+      if (idx === -1) return openModal(list[0].id);
+      openModal(list[(idx - 1 + list.length) % list.length].id);
+    });
+
+    els.modalNextBook.addEventListener("click", () => {
+      const list = getFilteredBooks();
+      if (!list.length) return;
+      const idx = list.findIndex(b => b.id === state.activeBookId);
+      if (idx === -1) return openModal(list[0].id);
+      openModal(list[(idx + 1) % list.length].id);
+    });
+
+    els.modalWishlistBtn.addEventListener("click", () => {
+      if (state.activeBookId) toggleWishlist(state.activeBookId);
+    });
+
+    els.modalCloseBtn.addEventListener("click", closeModal);
+    els.modal.addEventListener("click", e => {
+      if (e.target === els.modal) closeModal();
+    });
+
+    els.openWishlistBtn.addEventListener("click", () => {
+      renderDrawer();
+      els.drawer.classList.remove("hidden");
+      els.drawer.classList.add("flex");
+      document.body.style.overflow = "hidden";
+    });
+
+    function closeDrawer() {
+      els.drawer.classList.add("hidden");
+      els.drawer.classList.remove("flex");
+      document.body.style.overflow = "";
+    }
+
+    els.closeWishlistBtn.addEventListener("click", closeDrawer);
+    els.drawer.addEventListener("click", e => {
+      if (e.target === els.drawer) closeDrawer();
+    });
+
+    els.wishlistItems.addEventListener("click", e => {
+      const rm = e.target.closest("[data-remove-wishlist]");
+      if (rm) toggleWishlist(rm.dataset.removeWishlist);
+    });
+
+    els.copyWishlistBtn.addEventListener("click", copyWishlist);
+    els.clearWishlistBtn.addEventListener("click", () => {
+      state.wishlist.clear();
+      saveWishlist();
+      renderGrid();
+      renderDrawer();
+      enqueueSyncAll();
+      showToast("已清空借書清單");
+    });
+
+    els.openFeedbackBtn.addEventListener("click", () => {
+      resetClearConfirm();
+      renderFeedbackDrawer();
+      els.feedbackDrawer.classList.remove("hidden");
+      els.feedbackDrawer.classList.add("flex");
+      document.body.style.overflow = "hidden";
+    });
+
+    function closeFeedbackDrawer() {
+      resetClearConfirm();
+      els.feedbackPreviewWrap.classList.add("hidden");
+      els.toggleFeedbackPreviewBtn.setAttribute("aria-expanded", "false");
+      els.feedbackDrawer.classList.add("hidden");
+      els.feedbackDrawer.classList.remove("flex");
+      document.body.style.overflow = "";
+    }
+
+    els.closeFeedbackBtn.addEventListener("click", closeFeedbackDrawer);
+    els.feedbackDrawer.addEventListener("click", e => {
+      if (e.target === els.feedbackDrawer) closeFeedbackDrawer();
+    });
+
+    els.feedbackItems.addEventListener("click", e => {
+      const clr = e.target.closest("[data-clear-fb-item]");
+      if (clr) {
+        setBookFb(clr.dataset.clearFbItem, fb => {
+          fb.sentiment = null;
+          fb.borrowed = false;
+          fb.note = "";
+        });
+        showToast("已清除該本書的回饋標記");
+      }
+    });
+
+    els.overallNoteInput.addEventListener("input", e => {
+      state.overallNote = e.target.value;
+      saveOverallNote();
+      renderFeedbackDrawer({ skipOverallSync: true });
+      scheduleOverallNoteSync();
+    });
+
+    els.copyFeedbackBtn.addEventListener("click", copyFeedback);
+    els.toggleFeedbackPreviewBtn.addEventListener("click", () => {
+      const opening = els.feedbackPreviewWrap.classList.contains("hidden");
+      els.feedbackPreviewWrap.classList.toggle("hidden", !opening);
+      els.toggleFeedbackPreviewBtn.setAttribute("aria-expanded", String(opening));
+      if (opening) {
+        els.feedbackPreviewText.value = buildFeedbackText();
+        els.feedbackPreviewText.focus();
+        els.feedbackPreviewText.select();
+      }
+    });
+    els.syncLikedWishlistBtn.addEventListener("click", syncLikedToWishlist);
+    els.clearFeedbackBtn.addEventListener("click", () => {
+      if (!state.clearConfirmArmed) {
+        state.clearConfirmArmed = true;
+        els.clearFeedbackBtn.textContent = "再點一次確認清空";
+        clearTimeout(state.clearConfirmTimer);
+        state.clearConfirmTimer = setTimeout(resetClearConfirm, 3000);
+        return;
+      }
+      resetClearConfirm();
+      state.feedback = {};
+      state.overallNote = "";
+      saveFeedback();
+      saveOverallNote();
+      renderGrid();
+      if (state.activeBookId) renderModalFeedback();
+      renderFeedbackDrawer();
+      enqueueSyncAll();
+      showToast("已清空所有回饋標記");
+    });
+
+    document.addEventListener("keydown", e => {
+      const tag = (document.activeElement && document.activeElement.tagName) || "";
+      const isTyping = ["INPUT", "TEXTAREA", "SELECT"].includes(tag);
+      if (e.key === "Escape") {
+        if (!els.syncModal.classList.contains("hidden")) closeSyncModal();
+        else if (!els.modal.classList.contains("hidden")) closeModal();
+        else if (!els.feedbackDrawer.classList.contains("hidden")) closeFeedbackDrawer();
+        else if (!els.drawer.classList.contains("hidden")) closeDrawer();
+      } else if (!els.modal.classList.contains("hidden") && !isTyping) {
+        if (e.key === "ArrowLeft") els.modalPrevImg.click();
+        else if (e.key === "ArrowRight") els.modalNextImg.click();
+      }
+    });
+
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "visible" && isSyncConfigured() && pendingWrites === 0) {
+        if (Date.now() - lastPullTimestamp > 15000) {
+          pullFromCloud({ isInitialConnect: false, silent: true });
+        }
+      }
+    });
+
+    async function loadBooks() {
+      els.loadingState.classList.remove("hidden");
+      els.errorState.classList.add("hidden");
+      try {
+        const res = await fetch("./books.json");
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        if (!Array.isArray(data)) throw new Error("Invalid books format");
+        BOOKS = data;
+        state.loaded = true;
+        els.loadingState.classList.add("hidden");
+        updateCategoryCounts();
+        renderGrid();
+
+        if (isSyncConfigured()) {
+          if (autoConfiguredFromHash) {
+            showToast("已自動完成 Google 試算表同步設定！");
+          }
+          await pullFromCloud({ isInitialConnect: autoConfiguredFromHash, silent: !autoConfiguredFromHash });
+        }
+      } catch (err) {
+        els.loadingState.classList.add("hidden");
+        els.errorState.classList.remove("hidden");
+        els.errorStateMsg.textContent = `錯誤：${err && err.message ? err.message : "無法載入書單"}`;
+        els.visibleLabel.textContent = "載入失敗";
+      }
+    }
+
+    els.retryLoadBtn.addEventListener("click", loadBooks);
+
+    window.__buildFeedbackText = buildFeedbackText;
+    window.__getSyncState = () => ({
+      syncConfig: state.syncConfig,
+      syncStatus: state.syncStatus,
+      lastSyncAt: state.lastSyncAt,
+      syncError: state.syncError,
+      feedback: state.feedback,
+      wishlist: [...state.wishlist],
+      overallNote: state.overallNote,
+    });
+
+    updateSyncUI();
+    updateToolbarStyles();
+    loadBooks();
+  </script>
+</body>
+</html>
