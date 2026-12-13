@@ -352,7 +352,7 @@
 
   <!-- Sync Settings Modal -->
   <div id="sync-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6 bg-black/55 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="sync-modal-title">
-    <div class="relative w-full max-w-lg max-h-[92vh] overflow-y-auto rounded-2xl bg-[var(--card)] border border-[var(--card-border)] shadow-2xl p-5 sm:p-6 space-y-4">
+    <div class="relative w-full max-w-xl max-h-[92vh] overflow-y-auto rounded-2xl bg-[var(--card)] border border-[var(--card-border)] shadow-2xl p-5 space-y-3">
       <div class="flex items-start justify-between gap-3">
         <div>
           <h2 id="sync-modal-title" class="text-lg font-bold text-[var(--foreground)]">Google 試算表雙向同步設定</h2>
@@ -368,11 +368,25 @@
         </button>
       </div>
 
-      <div id="sync-status-detail" class="rounded-xl bg-[var(--secondary)] border border-[var(--border)] px-3.5 py-2.5 text-xs text-[var(--foreground)]">
+      <div id="sync-status-detail" class="rounded-xl bg-[var(--secondary)] border border-[var(--border)] px-3.5 py-2.5 text-xs text-[var(--foreground)] leading-relaxed break-words">
         目前狀態：尚未設定雲端同步（標記暫存於本機瀏覽器）
       </div>
 
-      <div class="space-y-3">
+      <div id="sync-diag-box" class="hidden rounded-xl bg-[var(--secondary)] border border-rose-500/50 p-3 space-y-2 text-xs text-[var(--foreground)]">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="font-bold text-[var(--foreground)]">連線排錯檢查清單</span>
+          <a id="sync-test-link" target="_blank" rel="noopener noreferrer"
+            class="hidden font-semibold text-[var(--link)] hover:underline underline-offset-2 shrink-0">
+            開新分頁直接測試此網址 →
+          </a>
+        </div>
+        <ul class="list-disc pl-4 space-y-1 text-xs text-[var(--muted-foreground)] leading-relaxed">
+          <li>部署設定中「誰可以存取」必選 <strong class="text-[var(--foreground)]">任何人</strong>（不可選「只有我自己」或「所有擁有 Google 帳戶的使用者」）。</li>
+          <li>確認貼上的是 <strong class="text-[var(--foreground)]">/exec</strong> 結尾正式網址（非 <code class="font-mono text-[var(--foreground)]">/dev</code> 或編輯器網址），且貼上程式碼存檔後已部署新版本。</li>
+        </ul>
+      </div>
+
+      <div class="space-y-2.5">
         <div>
           <label for="sync-url-input" class="block text-xs font-semibold text-[var(--foreground)] mb-1">Google Apps Script 網址</label>
           <input id="sync-url-input" type="url" placeholder="https://script.google.com/macros/s/.../exec"
@@ -385,7 +399,7 @@
         </div>
       </div>
 
-      <div class="space-y-2 pt-1">
+      <div class="space-y-2 pt-0.5">
         <button id="sync-save-btn" type="button"
           class="w-full px-4 py-2.5 rounded-xl text-sm font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 cursor-pointer">
           儲存並連線測試
@@ -403,7 +417,7 @@
         </div>
 
         <button id="copy-magic-link-btn" type="button"
-          class="w-full px-4 py-2.5 rounded-xl text-xs font-semibold border border-[var(--primary)] bg-[var(--secondary)] text-[var(--foreground)] hover:opacity-90 disabled:opacity-40 cursor-pointer">
+          class="w-full px-4 py-2 rounded-xl text-xs font-semibold border border-[var(--primary)] bg-[var(--secondary)] text-[var(--foreground)] hover:opacity-90 disabled:opacity-40 cursor-pointer">
           複製太太專屬免設定連結（LINE 傳給她點開即同步）
         </button>
 
@@ -414,9 +428,32 @@
         </div>
 
         <button id="sync-disconnect-btn" type="button"
-          class="w-full px-3 py-2 rounded-xl text-xs font-medium text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--secondary)] disabled:opacity-40 cursor-pointer">
+          class="w-full px-3 py-1.5 rounded-xl text-xs font-medium text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--secondary)] disabled:opacity-40 cursor-pointer">
           中斷雲端連線
         </button>
+      </div>
+
+      <div class="border-t border-[var(--border)] pt-3 space-y-2">
+        <button id="toggle-sync-log-btn" type="button" aria-expanded="false" aria-controls="sync-log-wrap"
+          class="w-full flex items-center justify-between gap-2 px-3 py-2 rounded-xl text-xs font-semibold border border-[var(--border)] bg-[var(--secondary)] text-[var(--foreground)] hover:opacity-90 transition-opacity cursor-pointer">
+          <span>詳細連線除錯紀錄<span id="sync-log-count-label" class="ml-1 font-normal text-[var(--muted-foreground)]"></span></span>
+          <span id="sync-log-chevron" class="text-[var(--muted-foreground)]">展開 ▾</span>
+        </button>
+
+        <div id="sync-log-wrap" class="hidden space-y-2">
+          <pre id="sync-log-output"
+            class="w-full max-h-40 overflow-y-auto overflow-x-auto rounded-xl bg-[var(--secondary)] border border-[var(--border)] p-3 text-xs font-mono text-[var(--foreground)] whitespace-pre-wrap break-all leading-relaxed select-text"></pre>
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="copy-sync-log-btn" type="button"
+              class="flex-1 px-3 py-2 rounded-xl text-xs font-semibold border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] hover:bg-[var(--secondary)] cursor-pointer">
+              複製除錯紀錄（已遮蔽密碼）
+            </button>
+            <button id="clear-sync-log-btn" type="button"
+              class="px-3.5 py-2 rounded-xl text-xs font-semibold border border-[var(--border)] bg-[var(--card)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--secondary)] disabled:opacity-40 cursor-pointer">
+              清空紀錄
+            </button>
+          </div>
+        </div>
       </div>
     </div>
   </div>
@@ -528,6 +565,9 @@
 
     let BOOKS = [];
 
+    const MAX_SYNC_LOGS = 40;
+    let domReady = false;
+
     const state = {
       loaded: false,
       category: "all",
@@ -543,12 +583,149 @@
       syncStatus: "idle", // idle | syncing | synced | error
       lastSyncAt: "",
       syncError: "",
+      syncLogs: [],
+      syncLogExpanded: false,
+      syncLogUserToggled: false,
       activeBookId: null,
       activeImgIdx: 0,
       zoomed: false,
       clearConfirmTimer: null,
       clearConfirmArmed: false,
     };
+
+    function maskToken(token) {
+      const t = String(token || "").trim();
+      if (!t) return "";
+      if (t.length <= 4) return "***";
+      return `${t.slice(0, 3)}***`;
+    }
+
+    function maskSecrets(value, extraToken = "") {
+      let out = String(value == null ? "" : value);
+      out = out.replace(/(^|[?&#\s])((?:token|key)=)([^&#\s"'<>]+)/gi, "$1$2<TOKEN>");
+      out = out.replace(/("token"\s*:\s*")([^"]*)(")/gi, "$1<TOKEN>$3");
+
+      const candidates = new Set();
+      if (state.syncConfig && state.syncConfig.token) candidates.add(state.syncConfig.token.trim());
+      if (extraToken) candidates.add(String(extraToken).trim());
+      if (domReady && els.syncTokenInput && els.syncTokenInput.value) {
+        candidates.add(els.syncTokenInput.value.trim());
+      }
+
+      candidates.forEach(tok => {
+        if (!tok || tok.length < 4) return;
+        out = out.split(tok).join("<TOKEN>");
+        try {
+          const enc = encodeURIComponent(tok);
+          if (enc && enc !== tok && enc.length >= 4) {
+            out = out.split(enc).join("<TOKEN>");
+          }
+        } catch (_) {}
+      });
+      return out;
+    }
+
+    function maskUrl(rawUrl, extraToken = "") {
+      return maskSecrets(String(rawUrl || ""), extraToken);
+    }
+
+    function maskDetails(details, extraToken = "") {
+      if (!details || typeof details !== "object") return null;
+      const out = {};
+      Object.entries(details).forEach(([k, v]) => {
+        if (typeof v === "string") out[k] = maskSecrets(v, extraToken);
+        else out[k] = v;
+      });
+      return out;
+    }
+
+    function formatLogTime(date) {
+      const pad2 = n => String(n).padStart(2, "0");
+      const pad3 = n => String(n).padStart(3, "0");
+      return `${pad2(date.getHours())}:${pad2(date.getMinutes())}:${pad2(date.getSeconds())}.${pad3(date.getMilliseconds())}`;
+    }
+
+    function addSyncLog(level, tag, message, details = null, extraToken = "") {
+      const now = new Date();
+      const entry = {
+        ts: now.toISOString(),
+        time: formatLogTime(now),
+        level: level || "info",
+        tag: tag || "SYNC",
+        message: maskSecrets(message, extraToken),
+        details: maskDetails(details, extraToken),
+      };
+      state.syncLogs.push(entry);
+      if (state.syncLogs.length > MAX_SYNC_LOGS) {
+        state.syncLogs.splice(0, state.syncLogs.length - MAX_SYNC_LOGS);
+      }
+
+      try {
+        const prefix = `[Sync][${entry.time}][${entry.tag}] ${entry.message}`;
+        if (typeof console.groupCollapsed === "function") {
+          console.groupCollapsed(prefix);
+          if (entry.level === "error") console.error(entry.message, entry.details || {});
+          else if (entry.level === "warn") console.warn(entry.message, entry.details || {});
+          else console.log(entry.details || {});
+          console.groupEnd();
+        } else if (entry.level === "error") {
+          console.error(prefix, entry.details || {});
+        } else if (entry.level === "warn") {
+          console.warn(prefix, entry.details || {});
+        } else {
+          console.log(prefix, entry.details || {});
+        }
+      } catch (_) {}
+
+      if (domReady) renderSyncLogs();
+      return entry;
+    }
+
+    function normalizeAppsScriptUrl(rawUrl, { silent = false } = {}) {
+      const trimmed = String(rawUrl || "").trim();
+      const unquoted = trimmed.replace(/^['"“”‘’]+|['"“”‘’]+$/g, "").trim();
+      const multiAcctMatch = unquoted.match(/^https?:\/\/script\.google\.com\/macros\/(u\/\d+)\/s\//i);
+      const normalized = unquoted.replace(/^(https?:\/\/script\.google\.com\/macros)\/u\/\d+\/(s\/)/i, "$1/$2");
+
+      if (!silent) {
+        if (multiAcctMatch && normalized !== unquoted) {
+          addSyncLog(
+            "info",
+            "URL_NORMALIZE",
+            `偵測到多帳號網址 (/${multiAcctMatch[1]}/)，已自動修正為標準網址：${maskUrl(normalized)}`,
+            { originalUrl: maskUrl(unquoted), normalizedUrl: maskUrl(normalized) }
+          );
+        } else if (unquoted !== trimmed && unquoted) {
+          addSyncLog(
+            "info",
+            "URL_NORMALIZE",
+            `已自動移除網址前後引號：${maskUrl(normalized)}`,
+            { normalizedUrl: maskUrl(normalized) }
+          );
+        }
+      }
+      return normalized;
+    }
+
+    function validateAppsScriptUrl(url) {
+      const val = String(url || "").trim();
+      if (!/^https?:\/\/.+/i.test(val)) {
+        return "請貼上有效的 Google Apps Script 網址（https://...）";
+      }
+      if (/\/home\/projects\//i.test(val) || /\/edit(\?|#|$)/i.test(val)) {
+        return "您貼到的是 Apps Script 編輯器網址，請點右上角「部署 → 新增部署作業 → 網頁應用程式」複製 /exec 結尾的網址";
+      }
+      if (/\/dev(\?|#|$)/i.test(val)) {
+        return "您貼到的是測試用 /dev 網址，請改貼正式部署的 /exec 結尾網址";
+      }
+      return null;
+    }
+
+    function buildSyncTestUrl(url, token) {
+      if (!url || !token) return "";
+      const sep = url.includes("?") ? "&" : "?";
+      return `${url}${sep}token=${encodeURIComponent(token)}`;
+    }
 
     // Theme Initialization
     function applyTheme(pref) {
@@ -589,7 +766,12 @@
     try {
       const savedSync = JSON.parse(localStorage.getItem(SYNC_CONFIG_KEY) || "{}");
       if (savedSync && typeof savedSync.url === "string" && typeof savedSync.token === "string") {
-        state.syncConfig = { url: savedSync.url.trim(), token: savedSync.token.trim() };
+        const normalizedUrl = normalizeAppsScriptUrl(savedSync.url);
+        const trimmedToken = savedSync.token.trim();
+        state.syncConfig = { url: normalizedUrl, token: trimmedToken };
+        if (normalizedUrl !== savedSync.url) {
+          localStorage.setItem(SYNC_CONFIG_KEY, JSON.stringify(state.syncConfig));
+        }
       }
     } catch (_) {}
 
@@ -598,13 +780,17 @@
     try {
       if (window.location.hash && window.location.hash.length > 1) {
         const params = new URLSearchParams(window.location.hash.slice(1));
-        const apiUrl = (params.get("api") || "").trim();
+        const apiUrl = normalizeAppsScriptUrl(params.get("api") || "");
         const apiKey = (params.get("key") || "").trim();
         if (apiUrl && apiKey) {
           state.syncConfig = { url: apiUrl, token: apiKey };
           localStorage.setItem(SYNC_CONFIG_KEY, JSON.stringify(state.syncConfig));
           history.replaceState(null, "", window.location.pathname + window.location.search);
           autoConfiguredFromHash = true;
+          addSyncLog("info", "CONFIG", "已從專屬連結載入同步設定", {
+            url: maskUrl(apiUrl, apiKey),
+            tokenMasked: maskToken(apiKey),
+          }, apiKey);
         }
       }
     } catch (_) {}
@@ -675,6 +861,8 @@
       syncModal: document.getElementById("sync-modal"),
       closeSyncBtn: document.getElementById("close-sync-btn"),
       syncStatusDetail: document.getElementById("sync-status-detail"),
+      syncDiagBox: document.getElementById("sync-diag-box"),
+      syncTestLink: document.getElementById("sync-test-link"),
       syncUrlInput: document.getElementById("sync-url-input"),
       syncTokenInput: document.getElementById("sync-token-input"),
       syncSaveBtn: document.getElementById("sync-save-btn"),
@@ -684,6 +872,13 @@
       magicLinkWrap: document.getElementById("magic-link-wrap"),
       magicLinkPreview: document.getElementById("magic-link-preview"),
       syncDisconnectBtn: document.getElementById("sync-disconnect-btn"),
+      toggleSyncLogBtn: document.getElementById("toggle-sync-log-btn"),
+      syncLogCountLabel: document.getElementById("sync-log-count-label"),
+      syncLogChevron: document.getElementById("sync-log-chevron"),
+      syncLogWrap: document.getElementById("sync-log-wrap"),
+      syncLogOutput: document.getElementById("sync-log-output"),
+      copySyncLogBtn: document.getElementById("copy-sync-log-btn"),
+      clearSyncLogBtn: document.getElementById("clear-sync-log-btn"),
       modal: document.getElementById("detail-modal"),
       modalCloseBtn: document.getElementById("modal-close-btn"),
       modalStage: document.getElementById("modal-stage"),
@@ -728,6 +923,7 @@
       clearFeedbackBtn: document.getElementById("clear-feedback-btn"),
       toast: document.getElementById("toast-msg"),
     };
+    domReady = true;
 
     let toastTimer = null;
     function showToast(text) {
@@ -752,6 +948,74 @@
     const noteTimers = new Map();
     let overallNoteTimer = null;
 
+    function formatSyncLogReport() {
+      const originStr = (typeof location !== "undefined" && location.origin) || "";
+      const onlineStr = typeof navigator !== "undefined" ? String(navigator.onLine) : "unknown";
+      const uaStr = (typeof navigator !== "undefined" && navigator.userAgent) || "";
+      const cfgUrl = state.syncConfig.url ? maskUrl(state.syncConfig.url) : "未設定";
+      const cfgTok = state.syncConfig.token ? maskToken(state.syncConfig.token) : "未設定";
+
+      const lines = [
+        "=== 雲端同步除錯紀錄（已遮蔽密碼）===",
+        `Origin: ${originStr}`,
+        `Online: ${onlineStr}`,
+        `URL: ${cfgUrl}`,
+        `Token: ${cfgTok}`,
+        `UserAgent: ${uaStr}`,
+        "----------------------------------------",
+      ];
+
+      if (!state.syncLogs.length) {
+        lines.push("（尚無連線紀錄。點擊「儲存並連線測試」或「從試算表拉取最新進度」後將自動記錄詳細連線過程。）");
+      } else {
+        state.syncLogs.forEach(entry => {
+          lines.push(`[${entry.time}] [${entry.tag}] ${entry.message}`);
+          if (entry.details && entry.details.bodySnippet) {
+            lines.push(`  body(前300字): ${entry.details.bodySnippet}`);
+          }
+        });
+      }
+
+      return maskSecrets(lines.join("\n"));
+    }
+
+    function renderSyncLogs() {
+      if (!domReady) return;
+      const count = state.syncLogs.length;
+      els.syncLogOutput.textContent = formatSyncLogReport();
+      els.syncLogOutput.scrollTop = els.syncLogOutput.scrollHeight;
+      els.syncLogCountLabel.textContent = count > 0 ? `（${count} 筆）` : "";
+      els.clearSyncLogBtn.disabled = count === 0;
+    }
+
+    function renderSyncDiagnostics() {
+      if (!domReady) return;
+      const configured = isSyncConfigured();
+      const isError = state.syncStatus === "error";
+      const showDiag = isError || state.syncLogExpanded;
+
+      els.syncDiagBox.classList.toggle("hidden", !showDiag);
+      els.syncDiagBox.classList.toggle("border-rose-500/50", isError);
+      els.syncDiagBox.classList.toggle("border-[var(--border)]", !isError);
+
+      els.syncStatusDetail.classList.toggle("border-rose-500/60", isError);
+      els.syncStatusDetail.classList.toggle("border-[var(--border)]", !isError);
+
+      if (configured) {
+        els.syncTestLink.href = buildSyncTestUrl(state.syncConfig.url, state.syncConfig.token);
+        els.syncTestLink.classList.remove("hidden");
+      } else {
+        els.syncTestLink.removeAttribute("href");
+        els.syncTestLink.classList.add("hidden");
+      }
+
+      els.syncLogWrap.classList.toggle("hidden", !state.syncLogExpanded);
+      els.toggleSyncLogBtn.setAttribute("aria-expanded", String(state.syncLogExpanded));
+      els.syncLogChevron.textContent = state.syncLogExpanded ? "收合 ▴" : "展開 ▾";
+
+      renderSyncLogs();
+    }
+
     function updateSyncUI() {
       const configured = isSyncConfigured();
       els.quickSyncBtn.classList.toggle("hidden", !configured);
@@ -761,9 +1025,16 @@
       els.syncDisconnectBtn.disabled = !configured;
 
       if (!configured) {
-        els.syncDot.className = "w-2.5 h-2.5 rounded-full bg-slate-400 shrink-0";
-        els.syncBtnLabel.textContent = "雲端同步：未設定";
-        els.syncStatusDetail.textContent = "目前狀態：尚未設定雲端同步（標記暫存於本機瀏覽器）";
+        if (state.syncStatus === "error" && state.syncError) {
+          els.syncDot.className = "w-2.5 h-2.5 rounded-full bg-rose-600 shrink-0";
+          els.syncBtnLabel.textContent = "同步失敗";
+          els.syncStatusDetail.textContent = `同步失敗：${state.syncError}`;
+        } else {
+          els.syncDot.className = "w-2.5 h-2.5 rounded-full bg-slate-400 shrink-0";
+          els.syncBtnLabel.textContent = "雲端同步：未設定";
+          els.syncStatusDetail.textContent = "目前狀態：尚未設定雲端同步（標記暫存於本機瀏覽器）";
+        }
+        renderSyncDiagnostics();
         return;
       }
 
@@ -784,6 +1055,257 @@
         els.syncBtnLabel.textContent = "已設定同步";
         els.syncStatusDetail.textContent = "已儲存連線設定，可點「從試算表拉取最新進度」確認連線。";
       }
+      renderSyncDiagnostics();
+    }
+
+    async function runNoCorsProbe(url, token) {
+      const testUrl = buildSyncTestUrl(url, token);
+      const probeStart = performance.now();
+      try {
+        const probeRes = await fetch(testUrl, {
+          method: "GET",
+          mode: "no-cors",
+          credentials: "omit",
+          cache: "no-store",
+          redirect: "follow",
+        });
+        const probeMs = Math.round(performance.now() - probeStart);
+        const probeType = (probeRes && probeRes.type) || "opaque";
+        addSyncLog(
+          "warn",
+          "PROBE",
+          `no-cors 連線可達 (type=${probeType}, 耗時 ${probeMs}ms) → 網路正常，可確定是跨網域 CORS 被擋（最常見原因：① 部署時「誰可以存取」未選「任何人」、② 貼到 /dev 測試網址、③ 貼上 Code.gs 存檔前就先部署，導致未回傳 CORS 標頭）。`,
+          {
+            probeReachable: true,
+            probeType,
+            durationMs: probeMs,
+            online: navigator.onLine,
+            origin: location.origin,
+            url: maskUrl(testUrl, token),
+          },
+          token
+        );
+        return { reachable: true, type: probeType, durationMs: probeMs };
+      } catch (probeErr) {
+        const probeMs = Math.round(performance.now() - probeStart);
+        const pName = (probeErr && probeErr.name) || "Error";
+        const pMsg = maskSecrets((probeErr && probeErr.message) || String(probeErr), token);
+        addSyncLog(
+          "error",
+          "PROBE",
+          `no-cors 亦失敗 (${pName}: ${pMsg}) → 可能是網路離線、網址有誤，或瀏覽器／廣告阻擋擴充功能封鎖 script.google.com。`,
+          {
+            probeReachable: false,
+            errorName: pName,
+            errorMessage: pMsg,
+            durationMs: probeMs,
+            online: navigator.onLine,
+            origin: location.origin,
+            url: maskUrl(testUrl, token),
+          },
+          token
+        );
+        return { reachable: false, errorName: pName, errorMessage: pMsg, durationMs: probeMs };
+      }
+    }
+
+    async function runSyncFetch({ method, url, token, payload = null }) {
+      const validationErr = validateAppsScriptUrl(url);
+      if (validationErr) {
+        addSyncLog("error", "VALIDATION", validationErr, {
+          method,
+          url: maskUrl(url, token),
+          online: navigator.onLine,
+          origin: location.origin,
+        }, token);
+        throw new Error(validationErr);
+      }
+
+      const isPost = method === "POST";
+      const reqUrl = isPost ? url : buildSyncTestUrl(url, token);
+      const maskedReqUrl = maskUrl(reqUrl, token);
+      const actionDesc = isPost && payload && payload.action ? ` action=${payload.action}` : "";
+      const startTime = performance.now();
+
+      addSyncLog(
+        "info",
+        method,
+        `開始連線${actionDesc} → ${maskedReqUrl} (online=${navigator.onLine}, origin=${location.origin})`,
+        {
+          method,
+          url: maskedReqUrl,
+          action: isPost && payload ? payload.action || "" : "",
+          online: navigator.onLine,
+          origin: location.origin,
+        },
+        token
+      );
+
+      let res;
+      try {
+        const fetchOpts = {
+          method,
+          mode: "cors",
+          redirect: "follow",
+          credentials: "omit",
+          cache: "no-store",
+        };
+        if (isPost) {
+          fetchOpts.headers = { "Content-Type": "text/plain;charset=utf-8" };
+          fetchOpts.body = JSON.stringify({ token, ...(payload || {}) });
+        }
+        res = await fetch(reqUrl, fetchOpts);
+      } catch (fetchErr) {
+        const durationMs = Math.round(performance.now() - startTime);
+        const errName = (fetchErr && fetchErr.name) || "Error";
+        const errMsg = maskSecrets((fetchErr && fetchErr.message) || String(fetchErr), token);
+
+        addSyncLog(
+          "error",
+          method,
+          `連線失敗 (${durationMs}ms) ${errName}: ${errMsg} | online=${navigator.onLine} | origin=${location.origin} | url=${maskedReqUrl}`,
+          {
+            method,
+            url: maskedReqUrl,
+            durationMs,
+            online: navigator.onLine,
+            origin: location.origin,
+            errorName: errName,
+            errorMessage: errMsg,
+          },
+          token
+        );
+
+        const probe = await runNoCorsProbe(url, token);
+        const summary = probe.reachable
+          ? `${errMsg}（網址可達但被跨網域 CORS 封鎖：請確認 Apps Script「誰可以存取」已選「任何人」並重新部署新版本）`
+          : `${errMsg}（連 no-cors 亦無法連線：請檢查網路狀態、網址或停用廣告阻擋擴充功能）`;
+        throw new Error(summary);
+      }
+
+      const rawText = await res.text();
+      const durationMs = Math.round(performance.now() - startTime);
+      const status = res.status;
+      const redirected = Boolean(res.redirected);
+      const finalUrl = maskUrl(res.url || reqUrl, token);
+      const contentType = (res.headers && res.headers.get("content-type")) || "";
+      const bodySnippet = maskSecrets(rawText, token).replace(/\s+/g, " ").trim().slice(0, 300);
+
+      let data = null;
+      let parseErr = null;
+      try {
+        data = JSON.parse(rawText);
+      } catch (e) {
+        parseErr = e;
+      }
+
+      if (!res.ok) {
+        const apiErr = data && data.error ? maskSecrets(data.error, token) : "";
+        addSyncLog(
+          "error",
+          method,
+          `HTTP ${status} 錯誤 (${durationMs}ms) | redirected=${redirected} | content-type=${contentType || "(none)"} | finalUrl=${finalUrl}${apiErr ? ` | error=${apiErr}` : ""}`,
+          {
+            method,
+            url: maskedReqUrl,
+            durationMs,
+            online: navigator.onLine,
+            origin: location.origin,
+            status,
+            redirected,
+            finalUrl,
+            contentType,
+            bodySnippet: bodySnippet || "(empty)",
+          },
+          token
+        );
+        if (status === 401 || status === 403) {
+          throw new Error(`HTTP ${status}（權限被拒，請確認 Apps Script「誰可以存取」已選「任何人」）`);
+        }
+        if (status === 404) {
+          throw new Error("HTTP 404（找不到部署網址，請確認 /exec 網址是否正確）");
+        }
+        throw new Error(apiErr ? `HTTP ${status}：${apiErr}` : `HTTP ${status}`);
+      }
+
+      if (parseErr) {
+        const pName = (parseErr && parseErr.name) || "SyntaxError";
+        const pMsg = maskSecrets((parseErr && parseErr.message) || String(parseErr), token);
+        addSyncLog(
+          "error",
+          method,
+          `回應非 JSON (${durationMs}ms) | status=${status} | redirected=${redirected} | content-type=${contentType || "(none)"} | finalUrl=${finalUrl} | ${pName}: ${pMsg}`,
+          {
+            method,
+            url: maskedReqUrl,
+            durationMs,
+            online: navigator.onLine,
+            origin: location.origin,
+            status,
+            redirected,
+            finalUrl,
+            contentType,
+            errorName: pName,
+            errorMessage: pMsg,
+            bodySnippet: bodySnippet || "(empty)",
+          },
+          token
+        );
+
+        const looksLikeLogin =
+          /accounts\.google\.com/i.test(res.url || "") ||
+          /ServiceLogin|accounts\.google\.com/i.test(rawText);
+        if (looksLikeLogin) {
+          throw new Error(`伺服器轉向 Google 登入頁而非 JSON（HTTP ${status}），請確認 Apps Script「誰可以存取」已選「任何人」`);
+        }
+        if (/Script function not found/i.test(rawText)) {
+          throw new Error(`Apps Script 找不到函式（HTTP ${status}，回傳 HTML），請確認 Code.gs 已貼上存檔並部署新版本`);
+        }
+        throw new Error(`伺服器回傳非 JSON 內容（HTTP ${status}，${contentType || "unknown"}），請查看下方除錯紀錄`);
+      }
+
+      if (!data || !data.ok) {
+        const errMsg = maskSecrets((data && data.error) || (isPost ? "寫入失敗" : "通關密碼錯誤或讀取失敗"), token);
+        addSyncLog(
+          "error",
+          method,
+          `伺服器回傳失敗 (${durationMs}ms) | status=${status} | redirected=${redirected} | content-type=${contentType || "(none)"} | error=${errMsg}`,
+          {
+            method,
+            url: maskedReqUrl,
+            durationMs,
+            online: navigator.onLine,
+            origin: location.origin,
+            status,
+            redirected,
+            finalUrl,
+            contentType,
+            errorMessage: errMsg,
+          },
+          token
+        );
+        throw new Error(errMsg);
+      }
+
+      addSyncLog(
+        "ok",
+        method,
+        `連線成功${actionDesc} (${durationMs}ms) | status=${status} | redirected=${redirected} | content-type=${contentType || "(none)"}`,
+        {
+          method,
+          url: maskedReqUrl,
+          action: isPost && payload ? payload.action || "" : "",
+          durationMs,
+          online: navigator.onLine,
+          origin: location.origin,
+          status,
+          redirected,
+          finalUrl,
+          contentType,
+        },
+        token
+      );
+      return data;
     }
 
     function applyCloudPayload(data) {
@@ -824,14 +1346,7 @@
       updateSyncUI();
 
       try {
-        const sep = url.includes("?") ? "&" : "?";
-        const res = await fetch(`${url}${sep}token=${encodeURIComponent(token)}`, {
-          method: "GET",
-          redirect: "follow",
-        });
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        const data = await res.json();
-        if (!data || !data.ok) throw new Error((data && data.error) || "通關密碼錯誤或讀取失敗");
+        const data = await runSyncFetch({ method: "GET", url, token });
 
         lastPullTimestamp = Date.now();
         const cloudHasData =
@@ -846,6 +1361,7 @@
         state.syncStatus = "synced";
         state.lastSyncAt = data.updatedAt || new Date().toLocaleTimeString("zh-TW", { hour12: false });
         state.syncError = "";
+        if (!state.syncLogUserToggled) state.syncLogExpanded = false;
 
         if (isInitialConnect && !cloudHasData && localHasData) {
           updateSyncUI();
@@ -860,6 +1376,8 @@
       } catch (err) {
         state.syncStatus = "error";
         state.syncError = err && err.message ? err.message : "無法連線至 Google 試算表";
+        state.syncLogExpanded = true;
+        state.syncLogUserToggled = false;
         updateSyncUI();
         if (!silent) showToast(`同步失敗：${state.syncError}`);
         return false;
@@ -869,18 +1387,11 @@
     async function postToCloud(payload) {
       if (!isSyncConfigured()) return null;
       const { url, token } = state.syncConfig;
-      const res = await fetch(url, {
-        method: "POST",
-        redirect: "follow",
-        headers: { "Content-Type": "text/plain;charset=utf-8" },
-        body: JSON.stringify({ token, ...payload }),
-      });
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      const data = await res.json();
-      if (!data || !data.ok) throw new Error((data && data.error) || "寫入失敗");
+      const data = await runSyncFetch({ method: "POST", url, token, payload });
       state.syncStatus = "synced";
       state.lastSyncAt = data.updatedAt || new Date().toLocaleTimeString("zh-TW", { hour12: false });
       state.syncError = "";
+      if (!state.syncLogUserToggled) state.syncLogExpanded = false;
       updateSyncUI();
       return data;
     }
@@ -898,6 +1409,8 @@
           } catch (err) {
             state.syncStatus = "error";
             state.syncError = err && err.message ? err.message : "寫入失敗";
+            state.syncLogExpanded = true;
+            state.syncLogUserToggled = false;
             updateSyncUI();
             if (toastOnError) showToast(`雲端同步失敗：${state.syncError}`);
             return null;
@@ -1613,14 +2126,31 @@
     });
 
     els.syncSaveBtn.addEventListener("click", async () => {
-      const url = els.syncUrlInput.value.trim();
+      const rawUrl = els.syncUrlInput.value;
       const token = els.syncTokenInput.value.trim();
-      if (!/^https?:\/\/.+/i.test(url)) {
-        showToast("請貼上有效的 Google Apps Script 網址（https://...）");
+      const url = normalizeAppsScriptUrl(rawUrl);
+      els.syncUrlInput.value = url;
+
+      const validationErr = validateAppsScriptUrl(url);
+      if (validationErr) {
+        addSyncLog("error", "VALIDATION", validationErr, { url: maskUrl(url, token) }, token);
+        state.syncStatus = "error";
+        state.syncError = validationErr;
+        state.syncLogExpanded = true;
+        state.syncLogUserToggled = false;
+        updateSyncUI();
+        showToast(validationErr);
         return;
       }
       if (!token) {
-        showToast("請輸入夫妻通關密碼");
+        const msg = "請輸入夫妻通關密碼";
+        addSyncLog("error", "VALIDATION", msg, { url: maskUrl(url) });
+        state.syncStatus = "error";
+        state.syncError = msg;
+        state.syncLogExpanded = true;
+        state.syncLogUserToggled = false;
+        updateSyncUI();
+        showToast(msg);
         return;
       }
       state.syncConfig = { url, token };
@@ -1637,8 +2167,8 @@
     });
 
     els.copyMagicLinkBtn.addEventListener("click", async () => {
-      const url = state.syncConfig.url || els.syncUrlInput.value.trim();
-      const token = state.syncConfig.token || els.syncTokenInput.value.trim();
+      const url = normalizeAppsScriptUrl(state.syncConfig.url || els.syncUrlInput.value, { silent: true });
+      const token = (state.syncConfig.token || els.syncTokenInput.value).trim();
       if (!url || !token) {
         showToast("請先完成同步設定");
         return;
@@ -1659,12 +2189,36 @@
       state.syncStatus = "idle";
       state.lastSyncAt = "";
       state.syncError = "";
+      state.syncLogExpanded = false;
+      state.syncLogUserToggled = false;
       saveSyncConfig();
       els.syncUrlInput.value = "";
       els.syncTokenInput.value = "";
       els.magicLinkWrap.classList.add("hidden");
+      addSyncLog("info", "CONFIG", "已中斷雲端連線（本機標記仍保留）");
       updateSyncUI();
       showToast("已中斷雲端連線（本機標記仍保留）");
+    });
+
+    els.toggleSyncLogBtn.addEventListener("click", () => {
+      state.syncLogExpanded = !state.syncLogExpanded;
+      state.syncLogUserToggled = true;
+      renderSyncDiagnostics();
+    });
+
+    els.copySyncLogBtn.addEventListener("click", async () => {
+      const report = formatSyncLogReport();
+      await copyTextSafe(
+        report,
+        "已複製除錯紀錄（已遮蔽密碼）",
+        "無法自動複製，請手動選取上方除錯紀錄複製"
+      );
+    });
+
+    els.clearSyncLogBtn.addEventListener("click", () => {
+      state.syncLogs = [];
+      renderSyncLogs();
+      showToast("已清空連線除錯紀錄");
     });
 
     // Theme Toggle
@@ -1999,6 +2553,7 @@
       wishlist: [...state.wishlist],
       overallNote: state.overallNote,
     });
+    window.__getSyncLogs = () => state.syncLogs;
 
     updateSyncUI();
     updateToolbarStyles();
