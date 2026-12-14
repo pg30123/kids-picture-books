@@ -472,7 +472,7 @@
       <div class="p-4 sm:p-5 border-b border-[var(--border)] flex items-center justify-between">
         <div>
           <h2 id="drawer-title" class="text-lg font-bold text-[var(--foreground)]">圖書館借書清單</h2>
-          <p class="text-xs text-[var(--muted-foreground)] mt-0.5">挑選想預約的繪本，可一鍵複製書單貼到備忘錄</p>
+          <p class="text-xs text-[var(--muted-foreground)] mt-0.5">可勾選本次想預約的幾本書，再一鍵產生自動預約 Prompt</p>
         </div>
         <button id="close-wishlist-btn" type="button" aria-label="關閉借書清單"
           class="w-8 h-8 inline-flex items-center justify-center rounded-full border border-[var(--border)] text-[var(--foreground)] hover:bg-[var(--secondary)] cursor-pointer">
@@ -480,6 +480,20 @@
             <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
           </svg>
         </button>
+      </div>
+
+      <div id="wishlist-selection-bar" class="hidden px-4 sm:px-5 py-2.5 border-b border-[var(--border)] bg-[var(--secondary)] flex items-center justify-between gap-2 text-xs">
+        <span id="wishlist-selected-label" class="font-semibold text-[var(--foreground)]">已勾選 0 / 0 本</span>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button id="wishlist-select-all-btn" type="button"
+            class="px-2.5 py-1 rounded-md font-medium border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] hover:opacity-80 disabled:opacity-40 cursor-pointer">
+            全選
+          </button>
+          <button id="wishlist-select-none-btn" type="button"
+            class="px-2.5 py-1 rounded-md font-medium border border-[var(--border)] bg-[var(--card)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] disabled:opacity-40 cursor-pointer">
+            取消全選
+          </button>
+        </div>
       </div>
 
       <div id="wishlist-items" class="flex-1 overflow-y-auto p-4 sm:p-5 space-y-4"></div>
@@ -592,7 +606,8 @@
           <label for="prompt-source-select" class="block text-xs font-semibold text-[var(--foreground)] mb-1">書單來源</label>
           <select id="prompt-source-select"
             class="w-full px-3 py-2 text-xs rounded-lg bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]">
-            <option value="wishlist">借書清單</option>
+            <option value="wishlist_selected">借書清單（僅已勾選）</option>
+            <option value="wishlist">借書清單（全部）</option>
             <option value="liked_unborrowed">未借過・喜歡</option>
             <option value="merged">借書清單＋未借過喜歡</option>
           </select>
@@ -632,10 +647,16 @@
 
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 rounded-xl bg-[var(--secondary)] border border-[var(--border)] px-3.5 py-2.5 text-xs">
         <div id="prompt-batch-preview" class="min-w-0 flex-1 text-[var(--foreground)]"></div>
-        <button id="rotate-prompt-btn" type="button"
-          class="shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] hover:opacity-85 disabled:opacity-40 cursor-pointer">
-          換一組排列
-        </button>
+        <div class="flex flex-wrap items-center gap-1.5 shrink-0">
+          <button id="back-to-wishlist-btn" type="button"
+            class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--card)] text-[var(--link)] hover:opacity-85 cursor-pointer">
+            調整借書清單勾選
+          </button>
+          <button id="rotate-prompt-btn" type="button"
+            class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] hover:opacity-85 disabled:opacity-40 cursor-pointer">
+            換一組排列
+          </button>
+        </div>
       </div>
 
       <div>
@@ -665,6 +686,7 @@
 
   <script>
     const STORAGE_KEY = "kids_books_wishlist_v1";
+    const WISHLIST_UNCHECKED_KEY = "kids_books_wishlist_unchecked_v1";
     const FEEDBACK_KEY = "kids_books_feedback_v1";
     const OVERALL_NOTE_KEY = "kids_books_overall_note_v1";
     const SYNC_CONFIG_KEY = "kids_books_sync_config_v1";
@@ -685,6 +707,7 @@
       interiorOnly: false,
       query: "",
       wishlist: new Set(),
+      wishlistUnchecked: new Set(),
       feedback: {},
       overallNote: "",
       syncConfig: { url: "", token: "" },
@@ -695,7 +718,7 @@
       syncLogExpanded: false,
       syncLogUserToggled: false,
       promptPrefs: {
-        source: "wishlist",
+        source: "wishlist_selected",
         limit: 5,
         pickupBranch: "",
         maxQueue: 10,
@@ -872,6 +895,11 @@
     } catch (_) {}
 
     try {
+      const savedUnchecked = JSON.parse(localStorage.getItem(WISHLIST_UNCHECKED_KEY) || "[]");
+      if (Array.isArray(savedUnchecked)) savedUnchecked.forEach(id => state.wishlistUnchecked.add(String(id)));
+    } catch (_) {}
+
+    try {
       const savedFb = JSON.parse(localStorage.getItem(FEEDBACK_KEY) || "{}");
       if (savedFb && typeof savedFb === "object" && !Array.isArray(savedFb)) state.feedback = savedFb;
     } catch (_) {}
@@ -897,7 +925,7 @@
       const savedPrefs = JSON.parse(localStorage.getItem(PROMPT_PREFS_KEY) || "{}");
       if (savedPrefs && typeof savedPrefs === "object" && !Array.isArray(savedPrefs)) {
         state.promptPrefs = {
-          source: ["wishlist", "liked_unborrowed", "merged"].includes(savedPrefs.source) ? savedPrefs.source : "wishlist",
+          source: ["wishlist_selected", "wishlist", "liked_unborrowed", "merged"].includes(savedPrefs.source) ? savedPrefs.source : "wishlist_selected",
           limit: Number.isFinite(Number(savedPrefs.limit)) ? Math.max(1, Math.min(20, Number(savedPrefs.limit))) : 5,
           pickupBranch: typeof savedPrefs.pickupBranch === "string" ? savedPrefs.pickupBranch : "",
           maxQueue: Number.isFinite(Number(savedPrefs.maxQueue)) ? Math.max(0, Math.min(99, Number(savedPrefs.maxQueue))) : 10,
@@ -932,6 +960,16 @@
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify([...state.wishlist]));
       } catch (_) {}
+    }
+
+    function saveWishlistUnchecked() {
+      try {
+        localStorage.setItem(WISHLIST_UNCHECKED_KEY, JSON.stringify([...state.wishlistUnchecked]));
+      } catch (_) {}
+    }
+
+    function getCheckedWishlistIds() {
+      return BOOKS.filter(b => state.wishlist.has(b.id) && !state.wishlistUnchecked.has(b.id)).map(b => b.id);
     }
 
     function saveFeedback() {
@@ -1048,6 +1086,10 @@
       drawer: document.getElementById("wishlist-drawer"),
       openWishlistBtn: document.getElementById("open-wishlist-btn"),
       closeWishlistBtn: document.getElementById("close-wishlist-btn"),
+      wishlistSelectionBar: document.getElementById("wishlist-selection-bar"),
+      wishlistSelectedLabel: document.getElementById("wishlist-selected-label"),
+      wishlistSelectAllBtn: document.getElementById("wishlist-select-all-btn"),
+      wishlistSelectNoneBtn: document.getElementById("wishlist-select-none-btn"),
       wishlistItems: document.getElementById("wishlist-items"),
       copyWishlistBtn: document.getElementById("copy-wishlist-btn"),
       clearWishlistBtn: document.getElementById("clear-wishlist-btn"),
@@ -1075,6 +1117,7 @@
       promptExcludeBorrowed: document.getElementById("prompt-exclude-borrowed"),
       promptExtraInput: document.getElementById("prompt-extra-input"),
       promptBatchPreview: document.getElementById("prompt-batch-preview"),
+      backToWishlistBtn: document.getElementById("back-to-wishlist-btn"),
       rotatePromptBtn: document.getElementById("rotate-prompt-btn"),
       promptOutput: document.getElementById("prompt-output"),
       copyPromptBtn: document.getElementById("copy-prompt-btn"),
@@ -1107,7 +1150,9 @@
 
     function getPromptCandidates(source, excludeBorrowed) {
       let list = [];
-      if (source === "liked_unborrowed") {
+      if (source === "wishlist_selected") {
+        list = BOOKS.filter(b => state.wishlist.has(b.id) && !state.wishlistUnchecked.has(b.id));
+      } else if (source === "liked_unborrowed") {
         list = BOOKS.filter(b => {
           const fb = getBookFb(b.id);
           return fb.sentiment === "like" && !fb.borrowed;
@@ -1241,9 +1286,10 @@
 
       const plan = planReservationBatch(prefs);
       if (plan.candidates.length === 0) return "";
+      const effectiveLimit = Math.min(limit, plan.candidates.length);
 
       const lines = [
-        `請幫我到臺北市立圖書館館藏系統（https://book.tpml.edu.tw/）線上預約以下繪本，本輪目標預約最多 ${limit} 本。`,
+        `請幫我到臺北市立圖書館館藏系統（https://book.tpml.edu.tw/）線上預約以下繪本，本輪目標預約最多 ${effectiveLimit} 本。`,
         "",
         "【登入與驗證提醒】",
         "1. 請先確認目前瀏覽器是否已登入臺北市立圖書館／台北通帳號；若尚未登入或遇到圖形驗證碼／QR Code 登入畫面，請先暫停並通知我手動完成登入後再繼續。",
@@ -1290,21 +1336,47 @@
       return lines.join("\n");
     }
 
+    function updatePromptSourceLabels(excludeBorrowed) {
+      const checkedCount = getCheckedWishlistIds().length;
+      const wishlistCount = state.wishlist.size;
+      const allWishCount = getPromptCandidates("wishlist", excludeBorrowed).length;
+      const likedCount = getPromptCandidates("liked_unborrowed", excludeBorrowed).length;
+      const mergedCount = getPromptCandidates("merged", excludeBorrowed).length;
+
+      const labels = {
+        wishlist_selected: `借書清單（已勾選 ${checkedCount} / ${wishlistCount} 本）`,
+        wishlist: `借書清單（全部 ${allWishCount} 本）`,
+        liked_unborrowed: `未借過・喜歡（${likedCount} 本）`,
+        merged: `借書清單＋未借過喜歡（${mergedCount} 本）`,
+      };
+      Array.from(els.promptSourceSelect.options).forEach(opt => {
+        if (opt.value in labels) opt.textContent = labels[opt.value];
+      });
+    }
+
     function renderPromptModal(opts = {}) {
       const p = state.promptPrefs;
+      const excludeBorrowed = p.excludeBorrowed !== false;
+      updatePromptSourceLabels(excludeBorrowed);
+
       if (!opts.skipInputSync) {
-        els.promptSourceSelect.value = p.source || "wishlist";
+        els.promptSourceSelect.value = p.source || "wishlist_selected";
         els.promptLimitInput.value = String(p.limit || 5);
         els.promptBranchInput.value = p.pickupBranch || "";
         els.promptMaxQueueInput.value = String(p.maxQueue != null ? p.maxQueue : 10);
         els.promptSpreadSeries.checked = p.spreadSeries !== false;
-        els.promptExcludeBorrowed.checked = p.excludeBorrowed !== false;
+        els.promptExcludeBorrowed.checked = excludeBorrowed;
         els.promptExtraInput.value = p.extraNote || "";
       }
 
+      els.backToWishlistBtn.classList.toggle("hidden", state.wishlist.size === 0);
+
       const plan = planReservationBatch(p);
       if (plan.candidates.length === 0) {
-        els.promptBatchPreview.innerHTML = `<span class="font-semibold text-[var(--foreground)]">目前來源沒有符合條件的書籍</span> — 請先加入「借書清單」或標記「喜歡」，或切換上方書單來源。`;
+        const emptyHint = p.source === "wishlist_selected" && state.wishlist.size > 0
+          ? "目前借書清單內沒有已勾選的書籍 — 點右側「調整借書清單勾選」勾選想借的書，或切換上方書單來源。"
+          : "目前來源沒有符合條件的書籍 — 請先加入「借書清單」或標記「喜歡」，或切換上方書單來源。";
+        els.promptBatchPreview.innerHTML = `<span class="font-semibold text-[var(--foreground)]">${escapeHtml(emptyHint)}</span>`;
         els.rotatePromptBtn.disabled = true;
         els.copyPromptBtn.disabled = true;
         els.promptOutput.value = "";
@@ -1721,10 +1793,14 @@
       }
       state.feedback = nextFb;
       state.wishlist = new Set(Array.isArray(data.wishlist) ? data.wishlist.map(String) : []);
+      state.wishlistUnchecked.forEach(id => {
+        if (!state.wishlist.has(id)) state.wishlistUnchecked.delete(id);
+      });
       state.overallNote = typeof data.overallNote === "string" ? data.overallNote : "";
 
       saveFeedback();
       saveWishlist();
+      saveWishlistUnchecked();
       saveOverallNote();
 
       if (state.loaded) renderGrid();
@@ -2441,6 +2517,8 @@
     function toggleWishlist(bookId) {
       if (state.wishlist.has(bookId)) {
         state.wishlist.delete(bookId);
+        state.wishlistUnchecked.delete(bookId);
+        saveWishlistUnchecked();
         showToast("已從借書清單移除");
       } else {
         state.wishlist.add(bookId);
@@ -2455,8 +2533,26 @@
 
     function renderDrawer() {
       const selected = BOOKS.filter(b => state.wishlist.has(b.id));
+      const checkedBooks = selected.filter(b => !state.wishlistUnchecked.has(b.id));
+
       els.copyWishlistBtn.disabled = selected.length === 0;
       els.clearWishlistBtn.disabled = selected.length === 0;
+      els.wishlistSelectionBar.classList.toggle("hidden", selected.length === 0);
+      els.wishlistSelectedLabel.textContent = `已勾選 ${checkedBooks.length} / ${selected.length} 本`;
+      els.wishlistSelectAllBtn.disabled = selected.length === 0 || checkedBooks.length === selected.length;
+      els.wishlistSelectNoneBtn.disabled = selected.length === 0 || checkedBooks.length === 0;
+
+      const promptBtnSpan = els.openPromptFromWishlistBtn.querySelector("span");
+      if (selected.length === 0) {
+        els.openPromptFromWishlistBtn.disabled = true;
+        if (promptBtnSpan) promptBtnSpan.textContent = "產生 Gemini Task 自動預約 Prompt";
+      } else if (checkedBooks.length === 0) {
+        els.openPromptFromWishlistBtn.disabled = true;
+        if (promptBtnSpan) promptBtnSpan.textContent = "請先勾選至少 1 本書以產生 Prompt";
+      } else {
+        els.openPromptFromWishlistBtn.disabled = false;
+        if (promptBtnSpan) promptBtnSpan.textContent = `產生自動預約 Prompt（已勾選 ${checkedBooks.length} / ${selected.length} 本）`;
+      }
 
       if (selected.length === 0) {
         els.wishlistItems.innerHTML = `
@@ -2480,13 +2576,22 @@
           <h3 class="text-xs font-bold text-[var(--muted-foreground)] mb-2">${escapeHtml(catLabel)}（${items.length}）</h3>
           <div class="space-y-2">`;
         items.forEach(b => {
+          const isChecked = !state.wishlistUnchecked.has(b.id);
+          const subLine = `${b.seriesName ? b.seriesName + " ・ " : ""}${b.author}`;
           html += `
-            <div class="flex items-center gap-3 p-2.5 rounded-xl bg-[var(--secondary)] border border-[var(--border)]">
-              <img src="${escapeHtml(b.cover)}" alt="${escapeHtml(b.title)}" loading="lazy" class="w-11 h-14 object-contain rounded-sm bg-[var(--card)] shrink-0" />
-              <div class="min-w-0 flex-1">
-                <div class="text-sm font-semibold text-[var(--foreground)] truncate">${escapeHtml(b.title)}</div>
-                <div class="text-xs text-[var(--muted-foreground)] truncate">${escapeHtml(b.author)} ・ ${escapeHtml(b.publisher)}</div>
-              </div>
+            <div class="flex items-center gap-2 p-2.5 rounded-xl bg-[var(--secondary)] border transition-opacity ${
+              isChecked ? "border-[var(--primary)]/40" : "border-[var(--border)] opacity-60"
+            }">
+              <label class="flex items-center gap-2.5 min-w-0 flex-1 cursor-pointer">
+                <input type="checkbox" data-wishlist-check="${escapeHtml(b.id)}" ${isChecked ? "checked" : ""}
+                  aria-label="勾選 ${escapeHtml(b.title)}"
+                  class="w-4 h-4 accent-[var(--primary)] rounded shrink-0 cursor-pointer" />
+                <img src="${escapeHtml(b.cover)}" alt="${escapeHtml(b.title)}" loading="lazy" class="w-11 h-14 object-contain rounded-sm bg-[var(--card)] shrink-0" />
+                <div class="min-w-0 flex-1">
+                  <div class="text-sm font-semibold text-[var(--foreground)] truncate">${escapeHtml(b.title)}</div>
+                  <div class="text-xs text-[var(--muted-foreground)] truncate">${escapeHtml(subLine)}</div>
+                </div>
+              </label>
               <a href="${escapeHtml(getTpmlUrl(b))}" target="_blank" rel="noopener noreferrer"
                 title="${b.tpmlUrl ? "開啟北市圖館藏詳情頁" : "前往北市圖搜尋館藏"}"
                 class="px-2 py-1 rounded-md text-xs font-medium text-[var(--link)] hover:bg-[var(--card)] shrink-0">
@@ -2833,10 +2938,34 @@
       if (rm) toggleWishlist(rm.dataset.removeWishlist);
     });
 
+    els.wishlistItems.addEventListener("change", e => {
+      const cb = e.target.closest("[data-wishlist-check]");
+      if (!cb) return;
+      const id = cb.dataset.wishlistCheck;
+      if (cb.checked) state.wishlistUnchecked.delete(id);
+      else state.wishlistUnchecked.add(id);
+      saveWishlistUnchecked();
+      renderDrawer();
+    });
+
+    els.wishlistSelectAllBtn.addEventListener("click", () => {
+      state.wishlistUnchecked.clear();
+      saveWishlistUnchecked();
+      renderDrawer();
+    });
+
+    els.wishlistSelectNoneBtn.addEventListener("click", () => {
+      BOOKS.filter(b => state.wishlist.has(b.id)).forEach(b => state.wishlistUnchecked.add(b.id));
+      saveWishlistUnchecked();
+      renderDrawer();
+    });
+
     els.copyWishlistBtn.addEventListener("click", copyWishlist);
     els.clearWishlistBtn.addEventListener("click", () => {
       state.wishlist.clear();
+      state.wishlistUnchecked.clear();
       saveWishlist();
+      saveWishlistUnchecked();
       renderGrid();
       renderDrawer();
       enqueueSyncAll();
@@ -2918,12 +3047,20 @@
 
     els.openPromptFromWishlistBtn.addEventListener("click", () => {
       closeDrawer();
-      openPromptModal("wishlist");
+      openPromptModal("wishlist_selected");
     });
 
     els.openPromptFromFeedbackBtn.addEventListener("click", () => {
       closeFeedbackDrawer();
       openPromptModal("liked_unborrowed");
+    });
+
+    els.backToWishlistBtn.addEventListener("click", () => {
+      closePromptModal();
+      renderDrawer();
+      els.drawer.classList.remove("hidden");
+      els.drawer.classList.add("flex");
+      document.body.style.overflow = "hidden";
     });
 
     els.closePromptBtn.addEventListener("click", closePromptModal);
